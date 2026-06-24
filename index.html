@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math for Machine Learning & Data Science</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for rendering LaTeX -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: true,
+                tags: 'ams' // Enables equation numbering
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        /* Custom scrollbar for a polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        .math-block {
+            overflow-x: auto;
+            padding: 1rem 0;
+            margin: 1rem 0;
+        }
+        /* Style for interactive solution reveals */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed tracking-wide antialiased">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden bg-indigo-600 text-white p-4 flex justify-between items-center sticky top-0 z-50 shadow-md">
+        <h1 class="text-xl font-bold">Math for ML</h1>
+        <button id="menu-toggle" class="focus:outline-none p-2 bg-indigo-700 rounded hover:bg-indigo-800 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <div class="flex max-w-8xl mx-auto">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full lg:translate-x-0 lg:w-72 bg-white border-r border-slate-200 h-screen overflow-y-auto transition-transform duration-300 ease-in-out z-40 shadow-xl lg:shadow-none">
+            <div class="p-6">
+                <h2 class="text-2xl font-extrabold text-indigo-700 tracking-tight mb-6">Math for ML & DS</h2>
+                <ul class="space-y-2 text-sm font-medium text-slate-600">
+                    <li><a href="#introduction" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Introduction</a></li>
+                    
+                    <li class="pt-4 pb-2 text-xs font-bold uppercase text-slate-400">Linear Algebra</li>
+                    <li><a href="#vectors-matrices" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Vectors, Norms & Spaces</a></li>
+                    <li><a href="#matrix-operations" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Advanced Matrix Ops</a></li>
+                    <li><a href="#eigen-pca" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Eigendecomposition & SVD</a></li>
+                    
+                    <li class="pt-4 pb-2 text-xs font-bold uppercase text-slate-400">Calculus</li>
+                    <li><a href="#derivatives" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Gradients, Jacobians & Hessians</a></li>
+                    <li><a href="#chain-rule" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Computational Graphs</a></li>
+                    <li><a href="#gradient-descent" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Optimization Algorithms</a></li>
+                    
+                    <li class="pt-4 pb-2 text-xs font-bold uppercase text-slate-400">Probability & Statistics</li>
+                    <li><a href="#distributions" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Multivariate Distributions</a></li>
+                    <li><a href="#expectation-variance" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Covariance & Correlation</a></li>
+                    <li><a href="#bayes-theorem" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">MLE and MAP Inference</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="flex-1 lg:ml-72 p-6 md:p-10 lg:p-16 w-full max-w-4xl bg-white shadow-sm min-h-screen">
+            
+            <section id="introduction" class="mb-16 pt-8">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">Comprehensive Mathematics for Machine Learning</h1>
+                <p class="text-lg text-slate-600 mb-4">
+                    Machine learning algorithms are built on a robust foundation of mathematics. While powerful libraries like PyTorch and Scikit-Learn handle the heavy lifting, viewing them as "black boxes" limits your potential. A deep understanding of the underlying math allows you to debug models, invent new architectures, optimize performance, and truly understand how data is transformed into predictive insights.
+                </p>
+                <p class="text-lg text-slate-600">
+                    This comprehensive textbook bridges the gap between pure mathematics and applied data science. It covers the three pillars of ML math: <strong>Linear Algebra</strong>, <strong>Calculus</strong>, and <strong>Probability & Statistics</strong>, complete with real-world ML applications and interactive practice problems.
+                </p>
+            </section>
+
+            <hr class="border-slate-200 mb-16">
+
+            <!-- LINEAR ALGEBRA -->
+            <div class="mb-12">
+                <span class="text-indigo-600 font-bold uppercase tracking-wider text-sm">Part 1</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-2">Linear Algebra</h2>
+                <p class="text-slate-600 mt-2">The fundamental language of data representation, transformation, and high-dimensional spaces.</p>
+            </div>
+
+            <section id="vectors-matrices" class="mb-16 scroll-mt-24">
+                <h3 class="text-2xl font-semibold text-slate-800 mb-4">1.1 Vectors, Norms, and Vector Spaces</h3>
+                <p class="text-slate-600 mb-4">
+                    A <strong>vector</strong> is an ordered array of numbers representing a point in space or a specific set of features for a data point. An $n$-dimensional vector $\mathbf{x} \in \mathbb{R}^n$ is traditionally written as a column:
+                </p>
+                <div class="math-block">
+                $$\mathbf{x}=\begin{bmatrix}x_1\\x_2\\\vdots\\x_n\end{bmatrix}$$
+                </div>
+                
+                <h4 class="text-xl font-semibold text-slate-800 mt-8 mb-3">Vector Norms (Measuring Distance)</h4>
+                <p class="text-slate-600 mb-4">
+                    In ML, we constantly need to measure how large a vector is, or the distance between two vectors (e.g., how similar two images are). We use <strong>norms</strong> for this. The generalized $L_p$ norm is defined as:
+                </p>
+                <div class="math-block">
+                $$\|\mathbf{x}\|_p = \left( \sum_{i=1}^n |x_i|^p \right)^{\frac{1}{p}}$$
+                </div>
+                <ul class="list-disc pl-6 space-y-2 text-slate-600 mb-6">
+                    <li><strong>$L_1$ Norm (Manhattan Distance):</strong> $p=1$. Sum of absolute values. Promotes sparsity when used as a regularization term (Lasso).</li>
+                    <li><strong>$L_2$ Norm (Euclidean Distance):</strong> $p=2$. The standard "straight-line" distance. Used in Ridge regression and weight decay.</li>
+                    <li><strong>$L_\infty$ Norm (Max Norm):</strong> $p=\infty$. The maximum absolute value among the vector's elements.</li>
+                </ul>
+
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Dot Product and Orthogonality</h4>
+                <p class="text-slate-600 mb-4">
+                    The dot product of two vectors evaluates to a scalar and measures directional similarity:
+                </p>
+                <div class="math-block">
+                    $$\mathbf{x}\cdot\mathbf{y}=\mathbf{x}^T\mathbf{y}=\sum_{i=1}^nx_iy_i = \|\mathbf{x}\|_2\|\mathbf{y}\|_2\cos(\theta)$$
+                </div>
+                <p class="text-slate-600 mb-4">
+                    If $\mathbf{x} \cdot \mathbf{y} = 0$, the vectors are <strong>orthogonal</strong> (perpendicular, $\theta = 90^\circ$). In ML, orthogonal features represent completely independent, non-overlapping information.
+                </p>
+
+                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
+                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        Real World ML: Cosine Similarity in NLP
+                    </h4>
+                    <p class="text-sm text-emerald-900">
+                        In Natural Language Processing (NLP), words or entire documents are converted into dense vectors (embeddings) where dimensions represent semantic meaning. To find out how similar two documents are, we compute the <strong>Cosine Similarity</strong>, which isolates the angle $\theta$ by dividing the dot product by their $L_2$ norms:
+                    </p>
+                    <div class="math-block text-emerald-900 text-sm">
+                        $$\text{Similarity} = \cos(\theta) = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\|_2 \|\mathbf{B}\|_2}$$
+                    </div>
+                    <p class="text-sm text-emerald-900 mt-2">
+                        This is preferred over pure Euclidean distance because it normalizes for the length of the document. A long article about "finance" and a short tweet about "finance" will have vectors pointing in the same direction, resulting in a cosine similarity near $1.0$.
+                    </p>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-5 my-6 rounded-r-lg shadow-sm">
+                    <h4 class="font-bold text-amber-800 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        Practice Problem 1.1
+                    </h4>
+                    <p class="text-sm text-amber-900 mb-4">Given two vectors $\mathbf{u} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}$ and $\mathbf{v} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}$:</p>
+                    <ol class="list-decimal pl-5 text-sm text-amber-900 space-y-1 mb-4">
+                        <li>Calculate the $L_1$ and $L_2$ norms of $\mathbf{u}$.</li>
+                        <li>Calculate the dot product $\mathbf{u} \cdot \mathbf{v}$. Are they orthogonal?</li>
+                    </ol>
+                    <details class="group cursor-pointer">
+                        <summary class="text-sm font-semibold text-amber-700 hover:text-amber-900 flex items-center">
+                            <span class="mr-2 group-open:hidden">▶ View Solution</span>
+                            <span class="mr-2 hidden group-open:inline">▼ Hide Solution</span>
+                        </summary>
+                        <div class="mt-4 p-4 bg-white/60 rounded text-sm text-amber-900">
+                            <p><strong>1. Norms of $\mathbf{u}$:</strong></p>
+                            <p>$L_1$ norm: $\|\mathbf{u}\|_1 = |3| + |4| = 7$</p>
+                            <p>$L_2$ norm: $\|\mathbf{u}\|_2 = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5$</p>
+                            <br>
+                            <p><strong>2. Dot Product:</strong></p>
+                            <p>$\mathbf{u} \cdot \mathbf{v} = (3 \times 1) + (4 \times -2) = 3 - 8 = -5$</p>
+                            <p>Since the dot product is $-5$ (not $0$), they are <strong>not</strong> orthogonal.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section id="matrix-operations" class="mb-16 scroll-mt-24">
+                <h3 class="text-2xl font-semibold text-slate-800 mb-4">1.2 Advanced Matrix Operations & Properties</h3>
+                <p class="text-slate-600 mb-4">
+                    A matrix $A \in \mathbb{R}^{m \times n}$ is a 2D array. In Data Science, we often denote the feature matrix as $X$, where $m$ rows represent samples and $n$ columns represent features.
+                </p>
+                
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Matrix Rank and Linear Independence</h4>
+                <p class="text-slate-600 mb-4">
+                    The <strong>rank</strong> of a matrix is the maximum number of linearly independent columns (or rows). If a feature column in your dataset is just a perfect multiple of another column (e.g., one column is weight in kg, another is weight in lbs), it adds no new information. This matrix is <strong>rank-deficient</strong>. A matrix with maximum possible rank is called <strong>full rank</strong>.
+                </p>
+
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Inverse and Pseudo-Inverse</h4>
+                <p class="text-slate-600 mb-4">
+                    The <strong>inverse</strong> of a square matrix $A$, denoted $A^{-1}$, satisfies $AA^{-1} = A^{-1}A = I$ (the identity matrix). An inverse only exists if the matrix is square and full rank (its determinant $\det(A) \neq 0$).
+                </p>
+                <p class="text-slate-600 mb-4">
+                    However, feature matrices $X$ are rarely square. To solve systems where matrices aren't invertible, we use the <strong>Moore-Penrose Pseudo-Inverse</strong> ($A^+$). For a matrix with linearly independent columns, it is calculated as:
+                </p>
+                <div class="math-block">
+                $$A^+ = (A^T A)^{-1} A^T$$
+                </div>
+
+                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
+                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        Real World ML: Ordinary Least Squares (OLS)
+                    </h4>
+                    <p class="text-sm text-emerald-900">
+                        In Linear Regression, we want to find weights $\mathbf{w}$ such that $X\mathbf{w} \approx \mathbf{y}$. To minimize the Mean Squared Error, we can use calculus to find the exact analytical solution. The exact closed-form solution utilizes the pseudo-inverse:
+                    </p>
+                    <div class="math-block text-emerald-900 text-sm">
+                        $$\mathbf{w}^* = (X^T X)^{-1} X^T \mathbf{y}$$
+                    </div>
+                    <p class="text-sm text-emerald-900 mt-2">
+                        If features are highly correlated (multicollinearity), $(X^T X)$ becomes nearly singular (determinant approaches zero), making the inverse numerically unstable. This is why data scientists drop redundant features or use Ridge Regression (which adds a penalty term $\lambda I$ to make it invertible: $(X^T X + \lambda I)^{-1}$).
+                    </p>
+                </div>
+            </section>
+
+            <section id="eigen-pca" class="mb-16 scroll-mt-24">
+                <h3 class="text-2xl font-semibold text-slate-800 mb-4">1.3 Eigendecomposition and SVD</h3>
+                <p class="text-slate-600 mb-4">
+                    Matrix multiplication generally transforms a vector by rotating and stretching it. An <strong>eigenvector</strong> $\mathbf{v}$ is a special vector for a square matrix $A$ that only gets stretched (by a factor called the <strong>eigenvalue</strong> $\lambda$) but does not change its direction.
+                </p>
+                <div class="math-block">
+                $$A\mathbf{v}=\lambda\mathbf{v}$$
+                </div>
+
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Singular Value Decomposition (SVD)</h4>
+                <p class="text-slate-600 mb-4">
+                    Eigendecomposition only works for square matrices. SVD is the ultimate generalization that applies to <em>any</em> $m \times n$ matrix $A$. It decomposes $A$ into three matrices:
+                </p>
+                <div class="math-block">
+                $$A = U \Sigma V^T$$
+                </div>
+                <ul class="list-disc pl-6 space-y-2 text-slate-600 mb-6">
+                    <li>$U$ ($m \times m$): Orthogonal matrix containing the <strong>Left Singular Vectors</strong>.</li>
+                    <li>$\Sigma$ ($m \times n$): Diagonal matrix containing the <strong>Singular Values</strong> (square roots of the eigenvalues of $A^T A$). These are sorted from largest to smallest, representing "importance".</li>
+                    <li>$V^T$ ($n \times n$): Orthogonal matrix containing the <strong>Right Singular Vectors</strong>.</li>
+                </ul>
+
+                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
+                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        Real World ML: Principal Component Analysis (PCA) & Image Compression
+                    </h4>
+                    <p class="text-sm text-emerald-900">
+                        PCA is used to reduce the dimensionality of data while preserving maximum variance. The principal components are exactly the columns of $V$ from the SVD of the mean-centered data matrix $X$.
+                    </p>
+                    <p class="text-sm text-emerald-900 mt-2">
+                        Furthermore, SVD is heavily used in <strong>Truncated SVD</strong> for image compression or recommendation systems. By keeping only the top $k$ largest singular values in $\Sigma$ and zeroing out the rest, we create a low-rank approximation $A_k \approx U_k \Sigma_k V_k^T$ that captures the "essence" of the data using a fraction of the memory.
+                    </p>
+                </div>
+            </section>
+
+            <hr class="border-slate-200 mb-16">
+
+            <!-- CALCULUS -->
+            <div class="mb-12">
+                <span class="text-indigo-600 font-bold uppercase tracking-wider text-sm">Part 2</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-2">Multivariate Calculus</h2>
+                <p class="text-slate-600 mt-2">The engine of neural networks, learning, and optimization algorithms.</p>
+            </div>
+
+            <section id="derivatives" class="mb-16 scroll-mt-24">
+                <h3 class="text-2xl font-semibold text-slate-800 mb-4">2.1 Gradients, Jacobians, and Hessians</h3>
+                <p class="text-slate-600 mb-4">
+                    In ML, we rarely work with functions of a single variable $f(x)$. We optimize loss functions $L(\theta)$ parameterized by millions of variables. We rely on <strong>partial derivatives</strong>, $\frac{\partial f}{\partial x_i}$, which measure the rate of change with respect to one variable while treating all others as constants.
+                </p>
+                
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">1. The Gradient (Vector-to-Scalar)</h4>
+                <p class="text-slate-600 mb-4">
+                    For a function that maps a vector to a scalar (like a Loss function $L: \mathbb{R}^n \to \mathbb{R}$), the first derivative is a vector called the <strong>Gradient</strong>, denoted $\nabla f$. It points in the direction of steepest ascent.
+                </p>
+                <div class="math-block">
+                    $$\nabla f(\mathbf{x}) = \left[ \frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2}, \dots, \frac{\partial f}{\partial x_n} \right]^T$$
+                </div>
+
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">2. The Jacobian (Vector-to-Vector)</h4>
+                <p class="text-slate-600 mb-4">
+                    For a function that maps a vector to another vector (like a Neural Network layer $\mathbf{y} = f(\mathbf{x})$ where $f: \mathbb{R}^n \to \mathbb{R}^m$), the first derivative is an $m \times n$ matrix called the <strong>Jacobian</strong> ($J$). The element $J_{i,j}$ represents how the $i$-th output changes with respect to the $j$-th input.
+                </p>
+
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">3. The Hessian (Second Order)</h4>
+                <p class="text-slate-600 mb-4">
+                    The second derivative of a scalar-valued multivariate function is an $n \times n$ symmetric matrix called the <strong>Hessian</strong> ($H$). It captures the local curvature of the function.
+                </p>
+                <div class="math-block">
+                    $$H_{i,j} = \frac{\partial^2 f}{\partial x_i \partial x_j}$$
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-5 my-6 rounded-r-lg shadow-sm">
+                    <h4 class="font-bold text-amber-800 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        Practice Problem 2.1
+                    </h4>
+                    <p class="text-sm text-amber-900 mb-4">Given the function $f(x, y) = 3x^2y + y^3$:</p>
+                    <ol class="list-decimal pl-5 text-sm text-amber-900 space-y-1 mb-4">
+                        <li>Find the Gradient $\nabla f(x, y)$.</li>
+                        <li>Evaluate the gradient at the point $(1, 2)$.</li>
+                    </ol>
+                    <details class="group cursor-pointer">
+                        <summary class="text-sm font-semibold text-amber-700 hover:text-amber-900 flex items-center">
+                            <span class="mr-2 group-open:hidden">▶ View Solution</span>
+                            <span class="mr-2 hidden group-open:inline">▼ Hide Solution</span>
+                        </summary>
+                        <div class="mt-4 p-4 bg-white/60 rounded text-sm text-amber-900">
+                            <p><strong>1. Partial Derivatives:</strong></p>
+                            <p>Treat $y$ as a constant and differentiate w.r.t $x$: $\frac{\partial f}{\partial x} = 6xy$</p>
+                            <p>Treat $x$ as a constant and differentiate w.r.t $y$: $\frac{\partial f}{\partial y} = 3x^2 + 3y^2$</p>
+                            <p>Gradient Vector: $\nabla f(x, y) = \begin{bmatrix} 6xy \\ 3x^2 + 3y^2 \end{bmatrix}$</p>
+                            <br>
+                            <p><strong>2. Evaluate at $(1, 2)$:</strong></p>
+                            <p>Plug in $x=1, y=2$:</p>
+                            <p>$\nabla f(1, 2) = \begin{bmatrix} 6(1)(2) \\ 3(1)^2 + 3(2)^2 \end{bmatrix} = \begin{bmatrix} 12 \\ 3 + 12 \end{bmatrix} = \begin{bmatrix} 12 \\ 15 \end{bmatrix}$</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <section id="chain-rule" class="mb-16 scroll-mt-24">
+                <h3 class="text-2xl font-semibold text-slate-800 mb-4">2.2 The Chain Rule and Computational Graphs</h3>
+                <p class="text-slate-600 mb-4">
+                    Modern deep neural networks are composed of dozens or hundreds of sequential layers. Mathematically, this is a nested composite function: $y = f(g(h(x)))$. To update the weights in layer $h$, we must calculate how the final loss changes with respect to $h$. We use the <strong>Chain Rule</strong>:
+                </p>
+                <div class="math-block">
+                $$\frac{\partial z}{\partial x}=\frac{\partial z}{\partial y}\cdot\frac{\partial y}{\partial x}$$
+                </div>
+                
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Backpropagation is just the Chain Rule</h4>
+                <p class="text-slate-600 mb-4">
+                    Libraries like PyTorch use <strong>Automatic Differentiation (Autograd)</strong> via computational graphs. During the "Forward Pass", operations are recorded as nodes in a directed graph. During the "Backward Pass", the chain rule is applied backward from the output node (Loss) to the input nodes (Weights), multiplying local gradients along the edges.
+                </p>
+
+                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
+                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Real World ML: Derivative of the Sigmoid Function
+                    </h4>
+                    <p class="text-sm text-emerald-900">
+                        The Sigmoid activation function $\sigma(x) = \frac{1}{1 + e^{-x}}$ is ubiquitous in classification. Using the quotient and chain rules, its derivative evaluates to a beautifully simple form used heavily in backpropagation algorithms:
+                    </p>
+                    <div class="math-block text-emerald-900 text-sm">
+                        $$\frac{d}{dx}\sigma(x) = \sigma(x)(1 - \sigma(x))$$
+                    </div>
+                    <p class="text-sm text-emerald-900 mt-2">
+                        Notice that the maximum value of this derivative is $0.25$ (when $\sigma(x)=0.5$). If you have a deep network with many sigmoid layers, multiplying many gradients $< 0.25$ via the chain rule causes the gradient to shrink exponentially to zero. This is the infamous <strong>Vanishing Gradient Problem</strong>, which led to the adoption of ReLU activations.
+                    </p>
+                </div>
+            </section>
+
+            <section id="gradient-descent" class="mb-16 scroll-mt-24">
+                <h3 class="text-2xl font-semibold text-slate-800 mb-4">2.3 Advanced Optimization Algorithms</h3>
+                <p class="text-slate-600 mb-4">
+                    <strong>Gradient Descent (GD)</strong> iteratively minimizes a loss function $L(\theta)$ by updating parameters $\theta$ in the opposite direction of the gradient.
+                </p>
+                <div class="math-block">
+                $$\theta_{t+1} = \theta_t - \eta \nabla L(\theta_t)$$
+                </div>
+                <p class="text-slate-600 mb-4">
+                    Where $\eta$ is the learning rate. However, standard "Vanilla" GD struggles with noisy data, saddle points, and narrow ravines in the loss landscape.
+                </p>
+
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">1. SGD with Momentum</h4>
+                <p class="text-slate-600 mb-4">
+                    Instead of relying solely on the current gradient, Momentum simulates the physical property of inertia. It keeps a running average of past gradients. This dampens oscillations and accelerates convergence.
+                </p>
+                <div class="math-block text-sm">
+                $$v_{t+1} = \beta v_t + (1 - \beta)\nabla L(\theta_t)$$
+                $$\theta_{t+1} = \theta_t - \eta v_{t+1}$$
+                </div>
+
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">2. Adam (Adaptive Moment Estimation)</h4>
+                <p class="text-slate-600 mb-4">
+                    Adam is the default optimizer for most deep learning models. It maintains both a moving average of the gradient (1st moment, like Momentum) and the squared gradient (2nd moment, like RMSProp). It effectively computes an individualized adaptive learning rate for every single parameter.
+                </p>
+            </section>
+
+            <hr class="border-slate-200 mb-16">
+
+            <!-- PROBABILITY & STATISTICS -->
+            <div class="mb-12">
+                <span class="text-indigo-600 font-bold uppercase tracking-wider text-sm">Part 3</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-2">Probability & Statistics</h2>
+                <p class="text-slate-600 mt-2">The framework for quantifying uncertainty, handling noise, and making inferences from data.</p>
+            </div>
+
+            <section id="distributions" class="mb-16 scroll-mt-24">
+                <h3 class="text-2xl font-semibold text-slate-800 mb-4">3.1 Core ML Distributions & Multivariate Gaussians</h3>
+                <p class="text-slate-600 mb-4">
+                    Machine learning is fundamentally about estimating probability distributions. We map data to probability spaces using Probability Density Functions (PDFs) for continuous variables or Probability Mass Functions (PMFs) for discrete ones.
+                </p>
+                <ul class="list-disc pl-6 space-y-3 text-slate-600 mb-6">
+                    <li><strong>Bernoulli / Binomial:</strong> Used for binary classification (e.g., Logistic Regression output).</li>
+                    <li><strong>Poisson:</strong> Used for modeling the number of discrete events occurring in a fixed interval of time (e.g., website clicks per hour).</li>
+                    <li><strong>Multivariate Normal (Gaussian):</strong> The most important distribution in ML. It generalizes the 1D bell curve to high dimensions. Instead of a single mean $\mu$ and variance $\sigma^2$, it uses a mean vector $\boldsymbol{\mu}$ and a covariance matrix $\Sigma$.</li>
+                </ul>
+                
+                <div class="math-block bg-slate-50 p-4 rounded-lg border border-slate-100 overflow-x-auto">
+                    <p class="text-sm font-semibold mb-2">Multivariate Gaussian PDF:</p>
+                    $$f(\mathbf{x}) = \frac{1}{\sqrt{(2\pi)^k |\Sigma|}} \exp\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T\Sigma^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)$$
+                </div>
+
+                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
+                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        Real World ML: Anomaly Detection
+                    </h4>
+                    <p class="text-sm text-emerald-900">
+                        Imagine monitoring server clusters. You have hundreds of metrics (CPU load, memory usage, network traffic). You can fit a Multivariate Gaussian distribution to your normal operational data by calculating the mean vector $\boldsymbol{\mu}$ and covariance matrix $\Sigma$. 
+                        <br><br>
+                        When a new data point $\mathbf{x}_{new}$ arrives in real-time, you plug it into the PDF formula above. If the resulting probability $p(\mathbf{x}_{new}) < \epsilon$ (an extremely low threshold), the system flags it as an anomaly or cyber-attack, because normal data points rarely fall that far from the mean distribution in high-dimensional space.
+                    </p>
+                </div>
+            </section>
+
+            <section id="expectation-variance" class="mb-16 scroll-mt-24">
+                <h3 class="text-2xl font-semibold text-slate-800 mb-4">3.2 Expectation, Variance, and the Covariance Matrix</h3>
+                <p class="text-slate-600 mb-4">
+                    <strong>Expectation ($\mathbb{E}[X]$):</strong> The long-run average. A key property is <em>Linearity of Expectation</em>: $\mathbb{E}[aX + bY] = a\mathbb{E}[X] + b\mathbb{E}[Y]$, which holds true even if $X$ and $Y$ are correlated!
+                </p>
+                <p class="text-slate-600 mb-4">
+                    <strong>Variance ($\text{Var}(X)$):</strong> The expected squared deviation from the mean. It measures the "spread" or uncertainty.
+                </p>
+                <div class="math-block">
+                $$\text{Var}(X) = \mathbb{E}[(X - \mathbb{E}[X])^2] = \mathbb{E}[X^2] - (\mathbb{E}[X])^2$$
+                </div>
+
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Covariance and Correlation</h4>
+                <p class="text-slate-600 mb-4">
+                    Covariance measures how two variables vary jointly. If large values of $X$ correspond to large values of $Y$, covariance is positive.
+                </p>
+                <div class="math-block">
+                $$\text{Cov}(X,Y) = \mathbb{E}[(X-\mathbb{E}[X])(Y-\mathbb{E}[Y])]$$
+                </div>
+                <p class="text-slate-600 mb-4">
+                    Because Covariance depends on the scale of the variables (e.g., dollars vs pennies), we usually normalize it by the standard deviations to get the <strong>Pearson Correlation Coefficient ($\rho$)</strong>, which is bounded between $-1$ and $1$:
+                </p>
+                <div class="math-block">
+                $$\rho_{X,Y} = \frac{\text{Cov}(X,Y)}{\sigma_X \sigma_Y}$$
+                </div>
+                <p class="text-slate-600 mb-4">
+                    In ML, we compute the <strong>Covariance Matrix</strong> ($\Sigma$) for all features. The diagonal elements are the variances of individual features, and the off-diagonal elements are the covariances between feature pairs.
+                </p>
+            </section>
+
+            <section id="bayes-theorem" class="mb-16 scroll-mt-24">
+                <h3 class="text-2xl font-semibold text-slate-800 mb-4">3.3 Bayes' Theorem, MLE, and MAP Inference</h3>
+                <p class="text-slate-600 mb-4">
+                    Bayesian statistics interprets probability as a "degree of belief." Bayes' Theorem tells us mathematically how to update our prior beliefs when we observe new evidence/data.
+                </p>
+                <div class="math-block bg-slate-50 p-6 rounded-lg border border-slate-100 shadow-sm">
+                $$P(\theta|\text{Data})=\frac{P(\text{Data}|\theta)P(\theta)}{P(\text{Data})}$$
+                </div>
+                <ul class="list-none space-y-2 mt-4 text-slate-600 text-sm mb-6">
+                    <li>$P(\theta|\text{Data})$: <strong>Posterior</strong> - Our updated belief about the model parameters $\theta$ after seeing data.</li>
+                    <li>$P(\text{Data}|\theta)$: <strong>Likelihood</strong> - How probable the data is, assuming specific parameters $\theta$.</li>
+                    <li>$P(\theta)$: <strong>Prior</strong> - Our assumption about parameters $\theta$ before seeing any data.</li>
+                    <li>$P(\text{Data})$: <strong>Evidence</strong> - Normalizing constant (often computationally intractable to compute directly).</li>
+                </ul>
+                
+                <h4 class="text-xl font-semibold text-slate-800 mt-8 mb-3">Maximum Likelihood Estimation (MLE)</h4>
+                <p class="text-slate-600 mb-4">
+                    MLE is a frequentist approach. It assumes we know nothing prior, so we just want to find the parameters $\theta$ that maximize the Likelihood $P(\text{Data}|\theta)$. It is the driving force behind most standard loss functions (e.g., Cross-Entropy loss is derived from MLE).
+                </p>
+
+                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Maximum A Posteriori (MAP)</h4>
+                <p class="text-slate-600 mb-4">
+                    MAP is a Bayesian approach. Instead of just maximizing the likelihood, it maximizes the numerator of Bayes' theorem: Likelihood $\times$ Prior. This allows us to inject external domain knowledge into our models.
+                </p>
+                <div class="math-block">
+                $$\hat{\theta}_{MAP} = \text{arg max}_{\theta} \left[ P(\text{Data}|\theta) \times P(\theta) \right]$$
+                </div>
+
+                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
+                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        Real World ML: Regularization is just Bayesian MAP
+                    </h4>
+                    <p class="text-sm text-emerald-900">
+                        When training a model like Neural Networks or Linear Regression, you often apply $L_2$ Regularization (Weight Decay) to prevent overfitting by penalizing large weights.
+                    </p>
+                    <p class="text-sm text-emerald-900 mt-2">
+                        Mathematically, <strong>$L_2$ Regularization is exactly equivalent to performing MAP estimation where you place a Gaussian Prior distribution with mean zero on your weights</strong>. You are injecting the "belief" ($P(\theta)$) that weights should naturally be close to zero. The model is forced to balance fitting the data (Likelihood) against keeping the weights small (Prior). 
+                        <br>Similarly, $L_1$ Regularization (Lasso) is equivalent to MAP with a Laplace prior!
+                    </p>
+                </div>
+
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-5 my-6 rounded-r-lg shadow-sm">
+                    <h4 class="font-bold text-amber-800 mb-2 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        Practice Problem 3.3
+                    </h4>
+                    <p class="text-sm text-amber-900 mb-4">A rare disease affects 1% of the population ($P(D) = 0.01$). A test for this disease is 99% accurate at detecting it if you have it ($P(Pos | D) = 0.99$, True Positive), but it also has a 5% false positive rate ($P(Pos | \text{No } D) = 0.05$).</p>
+                    <p class="text-sm text-amber-900 mb-4">If you test positive, what is the actual probability that you have the disease? $P(D | Pos)$</p>
+                    <details class="group cursor-pointer">
+                        <summary class="text-sm font-semibold text-amber-700 hover:text-amber-900 flex items-center">
+                            <span class="mr-2 group-open:hidden">▶ View Solution</span>
+                            <span class="mr-2 hidden group-open:inline">▼ Hide Solution</span>
+                        </summary>
+                        <div class="mt-4 p-4 bg-white/60 rounded text-sm text-amber-900">
+                            <p>We use Bayes' Theorem:</p>
+                            <p class="my-2">$P(D | Pos) = \frac{P(Pos | D) \times P(D)}{P(Pos)}$</p>
+                            <p>First, find the total probability of testing positive, $P(Pos)$ using the Law of Total Probability:</p>
+                            <p class="my-2">$P(Pos) = [P(Pos | D) \times P(D)] + [P(Pos | \text{No } D) \times P(\text{No } D)]$</p>
+                            <p class="my-2">$P(Pos) = (0.99 \times 0.01) + (0.05 \times 0.99) = 0.0099 + 0.0495 = 0.0594$</p>
+                            <br>
+                            <p>Now, plug it into the numerator:</p>
+                            <p class="my-2">$P(D | Pos) = \frac{0.0099}{0.0594} \approx 0.1667$</p>
+                            <p class="mt-3 font-semibold">Result: Even with a positive test, you only have about a 16.67% chance of actually having the disease! This is the Base Rate Fallacy, demonstrating why priors ($P(D)$) are so crucial.</p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="mt-20 pt-8 border-t border-slate-200 text-center text-slate-500 text-sm">
+                <p>Designed for GitHub Pages. Generated as a comprehensive single-file interactive textbook.</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Mobile Sidebar Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const sidebar = document.getElementById('sidebar');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        // Close sidebar when clicking a link on mobile
+        const sidebarLinks = sidebar.querySelectorAll('a');
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) { // lg breakpoint in Tailwind
+                    sidebar.classList.add('-translate-x-full');
+                }
+            });
+        });
+
+        // Intersection Observer for Active States in Sidebar
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2 // Trigger when 20% of section is visible (better for long sections)
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const currentId = entry.target.getAttribute('id');
+                    
+                    navLinks.forEach(link => {
+                        link.classList.remove('bg-indigo-50', 'text-indigo-700', 'font-semibold');
+                        if (link.getAttribute('href') === `#${currentId}`) {
+                            link.classList.add('bg-indigo-50', 'text-indigo-700', 'font-semibold');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Toggle solution visibility for practice problems
+        function toggleSolution(id, btn) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('show')) {
+                el.classList.remove('show');
+                btn.innerText = "Show Solution";
+            } else {
+                el.classList.add('show');
+                btn.innerText = "Hide Solution";
+            }
+        }
+    </script>
+</body>
+</html>
