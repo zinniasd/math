@@ -1,594 +1,908 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Math for Machine Learning & Data Science</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- MathJax for rendering LaTeX -->
-    <script>
-        MathJax = {
-            tex: {
-                inlineMath: [['$', '$']],
-                displayMath: [['$$', '$$']],
-                processEscapes: true,
-                tags: 'ams' // Enables equation numbering
-            },
-            svg: {
-                fontCache: 'global'
-            }
-        };
-    </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    
-    <style>
-        /* Custom scrollbar for a polished look */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1; 
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8; 
-        }
-        .math-block {
-            overflow-x: auto;
-            padding: 1rem 0;
-            margin: 1rem 0;
-        }
-        /* Style for interactive solution reveals */
-        details > summary {
-            list-style: none;
-        }
-        details > summary::-webkit-details-marker {
-            display: none;
-        }
-    </style>
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed tracking-wide antialiased">
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Math Map — Linear Algebra, Calculus &amp; Statistics for ML Interviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E1A2B; --navy-2:#13243A; --surface:#152941; --panel:#0F1F33;
+    --line:#22405f; --line-soft:#1b3350;
+    --ink:#EAF2FB; --ink-dim:#A7BAD2; --ink-faint:#6E87A6;
+    --cyan:#3BD6CC; --cyan-deep:#1f9f97; --amber:#F4B645; --rose:#F0727E;
+    --green:#5BD6A0; --violet:#9B8CFF;
+    --measure:720px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:var(--navy); color:var(--ink); font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:17px; line-height:1.72; -webkit-font-smoothing:antialiased}
+  body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:linear-gradient(rgba(120,170,220,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,220,.035) 1px,transparent 1px);
+    background-size:38px 38px; mask-image:radial-gradient(circle at 70% -5%, black, transparent 80%)}
+  a{color:var(--cyan); text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4,.display{font-family:"Space Grotesk",sans-serif; letter-spacing:-.02em; line-height:1.18; font-weight:600}
+  code,pre,.mono{font-family:"JetBrains Mono",monospace}
 
-    <!-- Mobile Header -->
-    <header class="lg:hidden bg-indigo-600 text-white p-4 flex justify-between items-center sticky top-0 z-50 shadow-md">
-        <h1 class="text-xl font-bold">Math for ML</h1>
-        <button id="menu-toggle" class="focus:outline-none p-2 bg-indigo-700 rounded hover:bg-indigo-800 transition">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
-    </header>
+  #progressbar{position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,var(--cyan),var(--violet)); z-index:50; transition:width .1s linear}
 
-    <div class="flex max-w-8xl mx-auto">
-        <!-- Sidebar Navigation -->
-        <nav id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full lg:translate-x-0 lg:w-72 bg-white border-r border-slate-200 h-screen overflow-y-auto transition-transform duration-300 ease-in-out z-40 shadow-xl lg:shadow-none">
-            <div class="p-6">
-                <h2 class="text-2xl font-extrabold text-indigo-700 tracking-tight mb-6">Math for ML & DS</h2>
-                <ul class="space-y-2 text-sm font-medium text-slate-600">
-                    <li><a href="#introduction" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Introduction</a></li>
-                    
-                    <li class="pt-4 pb-2 text-xs font-bold uppercase text-slate-400">Linear Algebra</li>
-                    <li><a href="#vectors-matrices" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Vectors, Norms & Spaces</a></li>
-                    <li><a href="#matrix-operations" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Advanced Matrix Ops</a></li>
-                    <li><a href="#eigen-pca" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Eigendecomposition & SVD</a></li>
-                    
-                    <li class="pt-4 pb-2 text-xs font-bold uppercase text-slate-400">Calculus</li>
-                    <li><a href="#derivatives" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Gradients, Jacobians & Hessians</a></li>
-                    <li><a href="#chain-rule" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Computational Graphs</a></li>
-                    <li><a href="#gradient-descent" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Optimization Algorithms</a></li>
-                    
-                    <li class="pt-4 pb-2 text-xs font-bold uppercase text-slate-400">Probability & Statistics</li>
-                    <li><a href="#distributions" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Multivariate Distributions</a></li>
-                    <li><a href="#expectation-variance" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">Covariance & Correlation</a></li>
-                    <li><a href="#bayes-theorem" class="block px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-700 transition">MLE and MAP Inference</a></li>
-                </ul>
-            </div>
-        </nav>
+  .shell{position:relative; z-index:1; display:grid; grid-template-columns:288px minmax(0,1fr)}
+  aside{position:sticky; top:0; height:100vh; overflow-y:auto; border-right:1px solid var(--line-soft); padding:26px 20px 40px; background:linear-gradient(180deg,rgba(15,31,51,.6),rgba(14,26,43,.6)); backdrop-filter:blur(4px)}
+  .booklabel{display:flex; align-items:center; gap:10px; margin-bottom:4px}
+  .booklabel .glyph{width:30px;height:30px;border:1px solid var(--cyan);border-radius:7px;display:grid;place-items:center;color:var(--cyan);font-family:"JetBrains Mono";font-size:15px;box-shadow:0 0 0 3px rgba(59,214,204,.08) inset}
+  .booklabel b{font-family:"Space Grotesk"; font-weight:600; font-size:15px}
+  .booksub{font-size:12px; color:var(--ink-faint); margin:0 0 18px; font-family:"JetBrains Mono"; letter-spacing:.04em}
+  .toc{list-style:none; margin:0; padding:0}
+  .toc .part{font-family:"JetBrains Mono"; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-faint); margin:18px 0 8px; padding-left:10px}
+  .toc a{display:flex; gap:10px; align-items:baseline; padding:6px 10px; border-radius:8px; color:var(--ink-dim); font-size:13.5px; line-height:1.35; border-left:2px solid transparent}
+  .toc a .n{font-family:"JetBrains Mono"; font-size:11px; color:var(--ink-faint); min-width:18px}
+  .toc a:hover{background:rgba(255,255,255,.03); color:var(--ink); text-decoration:none}
+  .toc a.active{background:rgba(59,214,204,.08); color:var(--ink); border-left-color:var(--cyan)}
+  .toc a.active .n{color:var(--cyan)}
+  .sidemeter{margin-top:22px; padding:13px 12px; border:1px solid var(--line-soft); border-radius:10px; background:rgba(11,21,33,.4)}
+  .sidemeter .row{display:flex; justify-content:space-between; font-family:"JetBrains Mono"; font-size:11px; color:var(--ink-faint); margin-bottom:7px; letter-spacing:.04em}
+  .sidemeter .row b{color:var(--cyan)}
+  .bar{height:6px; background:var(--line-soft); border-radius:99px; overflow:hidden}
+  .bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--cyan),var(--violet)); transition:width .3s}
+  .sidemeter button{margin-top:10px; width:100%; font-family:"JetBrains Mono"; font-size:11px; color:var(--ink-faint); background:none; border:1px solid var(--line-soft); padding:5px; border-radius:7px; cursor:pointer; letter-spacing:.05em}
+  .sidemeter button:hover{color:var(--rose); border-color:var(--rose)}
 
-        <!-- Main Content -->
-        <main class="flex-1 lg:ml-72 p-6 md:p-10 lg:p-16 w-full max-w-4xl bg-white shadow-sm min-h-screen">
-            
-            <section id="introduction" class="mb-16 pt-8">
-                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">Comprehensive Mathematics for Machine Learning</h1>
-                <p class="text-lg text-slate-600 mb-4">
-                    Machine learning algorithms are built on a robust foundation of mathematics. While powerful libraries like PyTorch and Scikit-Learn handle the heavy lifting, viewing them as "black boxes" limits your potential. A deep understanding of the underlying math allows you to debug models, invent new architectures, optimize performance, and truly understand how data is transformed into predictive insights.
-                </p>
-                <p class="text-lg text-slate-600">
-                    This comprehensive textbook bridges the gap between pure mathematics and applied data science. It covers the three pillars of ML math: <strong>Linear Algebra</strong>, <strong>Calculus</strong>, and <strong>Probability & Statistics</strong>, complete with real-world ML applications and interactive practice problems.
-                </p>
-            </section>
+  .menubtn{display:none; position:fixed; z-index:40; top:12px; left:12px; background:var(--surface); border:1px solid var(--line); color:var(--ink); border-radius:9px; padding:9px 12px; font-family:"JetBrains Mono"; font-size:13px; cursor:pointer}
+  .scrim{display:none; position:fixed; inset:0; background:rgba(5,10,18,.6); z-index:38}
 
-            <hr class="border-slate-200 mb-16">
+  main{padding:0 0 90px}
+  .reading{max-width:var(--measure); margin:0 auto; padding:0 28px}
 
-            <!-- LINEAR ALGEBRA -->
-            <div class="mb-12">
-                <span class="text-indigo-600 font-bold uppercase tracking-wider text-sm">Part 1</span>
-                <h2 class="text-3xl font-bold text-slate-900 mt-2">Linear Algebra</h2>
-                <p class="text-slate-600 mt-2">The fundamental language of data representation, transformation, and high-dimensional spaces.</p>
-            </div>
+  .cover{min-height:78vh; display:flex; flex-direction:column; justify-content:center; padding:60px 0 30px; border-bottom:1px solid var(--line-soft)}
+  .cover .eyebrow{font-family:"JetBrains Mono"; font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--cyan)}
+  .cover h1{font-size:clamp(38px,6vw,66px); margin:16px 0 0; font-weight:700; letter-spacing:-.03em}
+  .cover h1 .hl{color:var(--cyan)}
+  .cover .tag{font-size:20px; color:var(--ink-dim); max-width:48ch; margin:22px 0 0}
+  .cover .meta{margin-top:34px; display:flex; gap:26px; flex-wrap:wrap; font-family:"JetBrains Mono"; font-size:12.5px; color:var(--ink-faint)}
+  .cover .meta b{color:var(--ink); font-weight:500}
+  .howto{margin-top:40px; padding:22px 24px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,rgba(21,41,65,.55),rgba(15,31,51,.55))}
+  .howto h4{margin:0 0 8px; font-size:14px; color:var(--cyan); font-family:"JetBrains Mono"; letter-spacing:.06em; text-transform:uppercase; font-weight:600}
+  .howto p{margin:0; color:var(--ink-dim); font-size:15px}
 
-            <section id="vectors-matrices" class="mb-16 scroll-mt-24">
-                <h3 class="text-2xl font-semibold text-slate-800 mb-4">1.1 Vectors, Norms, and Vector Spaces</h3>
-                <p class="text-slate-600 mb-4">
-                    A <strong>vector</strong> is an ordered array of numbers representing a point in space or a specific set of features for a data point. An $n$-dimensional vector $\mathbf{x} \in \mathbb{R}^n$ is traditionally written as a column:
-                </p>
-                <div class="math-block">
-                $$\mathbf{x}=\begin{bmatrix}x_1\\x_2\\\vdots\\x_n\end{bmatrix}$$
-                </div>
-                
-                <h4 class="text-xl font-semibold text-slate-800 mt-8 mb-3">Vector Norms (Measuring Distance)</h4>
-                <p class="text-slate-600 mb-4">
-                    In ML, we constantly need to measure how large a vector is, or the distance between two vectors (e.g., how similar two images are). We use <strong>norms</strong> for this. The generalized $L_p$ norm is defined as:
-                </p>
-                <div class="math-block">
-                $$\|\mathbf{x}\|_p = \left( \sum_{i=1}^n |x_i|^p \right)^{\frac{1}{p}}$$
-                </div>
-                <ul class="list-disc pl-6 space-y-2 text-slate-600 mb-6">
-                    <li><strong>$L_1$ Norm (Manhattan Distance):</strong> $p=1$. Sum of absolute values. Promotes sparsity when used as a regularization term (Lasso).</li>
-                    <li><strong>$L_2$ Norm (Euclidean Distance):</strong> $p=2$. The standard "straight-line" distance. Used in Ridge regression and weight decay.</li>
-                    <li><strong>$L_\infty$ Norm (Max Norm):</strong> $p=\infty$. The maximum absolute value among the vector's elements.</li>
-                </ul>
+  .chapter{padding:64px 0 8px; border-bottom:1px solid var(--line-soft)}
+  .chapter:last-of-type{border-bottom:none}
+  .ch-eyebrow{font-family:"JetBrains Mono"; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--cyan); display:flex; align-items:center; gap:10px}
+  .ch-eyebrow .line{height:1px; width:34px; background:var(--cyan); opacity:.5}
+  .chapter h2{font-size:clamp(28px,4vw,40px); margin:14px 0 6px; font-weight:700; letter-spacing:-.025em}
+  .ch-sub{font-size:18px; color:var(--ink-dim); margin:0 0 6px; font-style:italic}
+  .chapter h3{font-size:20px; margin:38px 0 4px; color:var(--ink)}
+  .chapter h3 .mk{color:var(--cyan); font-family:"JetBrains Mono"; font-size:13px; margin-right:8px; letter-spacing:.04em}
+  .chapter p{margin:14px 0; color:#D7E3F1}
+  .chapter p code, .chapter li code, .callout code{background:rgba(59,214,204,.1); color:#A8ECE6; padding:1px 6px; border-radius:5px; font-size:.86em}
+  .chapter ul,.chapter ol{color:#D7E3F1; padding-left:22px}
+  .chapter li{margin:7px 0}
+  .lead{font-size:18.5px; color:var(--ink)}
 
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Dot Product and Orthogonality</h4>
-                <p class="text-slate-600 mb-4">
-                    The dot product of two vectors evaluates to a scalar and measures directional similarity:
-                </p>
-                <div class="math-block">
-                    $$\mathbf{x}\cdot\mathbf{y}=\mathbf{x}^T\mathbf{y}=\sum_{i=1}^nx_iy_i = \|\mathbf{x}\|_2\|\mathbf{y}\|_2\cos(\theta)$$
-                </div>
-                <p class="text-slate-600 mb-4">
-                    If $\mathbf{x} \cdot \mathbf{y} = 0$, the vectors are <strong>orthogonal</strong> (perpendicular, $\theta = 90^\circ$). In ML, orthogonal features represent completely independent, non-overlapping information.
-                </p>
+  .eq{font-family:"IBM Plex Sans"; font-style:italic; color:#B9E8E2}
+  .eqb{display:block; text-align:center; font-style:italic; font-size:19px; color:#CDEFEA; margin:22px 0; font-family:"IBM Plex Sans"; line-height:1.5}
+  .fr{display:inline-flex; flex-direction:column; text-align:center; vertical-align:-0.55em; margin:0 .18em; font-style:normal}
+  .fr .nu{border-bottom:1.3px solid currentColor; padding:0 .4em 1px}
+  .fr .de{padding:1px .4em 0}
+  sup,sub{font-style:normal}
 
-                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
-                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                        Real World ML: Cosine Similarity in NLP
-                    </h4>
-                    <p class="text-sm text-emerald-900">
-                        In Natural Language Processing (NLP), words or entire documents are converted into dense vectors (embeddings) where dimensions represent semantic meaning. To find out how similar two documents are, we compute the <strong>Cosine Similarity</strong>, which isolates the angle $\theta$ by dividing the dot product by their $L_2$ norms:
-                    </p>
-                    <div class="math-block text-emerald-900 text-sm">
-                        $$\text{Similarity} = \cos(\theta) = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\|_2 \|\mathbf{B}\|_2}$$
-                    </div>
-                    <p class="text-sm text-emerald-900 mt-2">
-                        This is preferred over pure Euclidean distance because it normalizes for the length of the document. A long article about "finance" and a short tweet about "finance" will have vectors pointing in the same direction, resulting in a cosine similarity near $1.0$.
-                    </p>
-                </div>
+  .callout{margin:22px 0; border-radius:12px; padding:16px 18px 16px 20px; border:1px solid var(--line-soft); position:relative; overflow:hidden}
+  .callout::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px}
+  .callout .ctag{font-family:"JetBrains Mono"; font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; display:block; margin-bottom:6px}
+  .callout p{margin:0; font-size:15.5px}
+  .callout p+p{margin-top:10px}
+  .c-key{background:rgba(59,214,204,.06)} .c-key::before{background:var(--cyan)} .c-key .ctag{color:var(--cyan)}
+  .c-pit{background:rgba(240,114,126,.06)} .c-pit::before{background:var(--rose)} .c-pit .ctag{color:var(--rose)}
+  .c-use{background:rgba(244,182,69,.05)} .c-use::before{background:var(--amber)} .c-use .ctag{color:var(--amber)}
+  .c-use ul{margin:4px 0 0; padding-left:20px; font-size:15px}
+  .c-use li{margin:5px 0}
 
-                <div class="bg-amber-50 border-l-4 border-amber-500 p-5 my-6 rounded-r-lg shadow-sm">
-                    <h4 class="font-bold text-amber-800 mb-2 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                        Practice Problem 1.1
-                    </h4>
-                    <p class="text-sm text-amber-900 mb-4">Given two vectors $\mathbf{u} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}$ and $\mathbf{v} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}$:</p>
-                    <ol class="list-decimal pl-5 text-sm text-amber-900 space-y-1 mb-4">
-                        <li>Calculate the $L_1$ and $L_2$ norms of $\mathbf{u}$.</li>
-                        <li>Calculate the dot product $\mathbf{u} \cdot \mathbf{v}$. Are they orthogonal?</li>
-                    </ol>
-                    <details class="group cursor-pointer">
-                        <summary class="text-sm font-semibold text-amber-700 hover:text-amber-900 flex items-center">
-                            <span class="mr-2 group-open:hidden">▶ View Solution</span>
-                            <span class="mr-2 hidden group-open:inline">▼ Hide Solution</span>
-                        </summary>
-                        <div class="mt-4 p-4 bg-white/60 rounded text-sm text-amber-900">
-                            <p><strong>1. Norms of $\mathbf{u}$:</strong></p>
-                            <p>$L_1$ norm: $\|\mathbf{u}\|_1 = |3| + |4| = 7$</p>
-                            <p>$L_2$ norm: $\|\mathbf{u}\|_2 = \sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5$</p>
-                            <br>
-                            <p><strong>2. Dot Product:</strong></p>
-                            <p>$\mathbf{u} \cdot \mathbf{v} = (3 \times 1) + (4 \times -2) = 3 - 8 = -5$</p>
-                            <p>Since the dot product is $-5$ (not $0$), they are <strong>not</strong> orthogonal.</p>
-                        </div>
-                    </details>
-                </div>
-            </section>
+  figure.code{margin:22px 0}
+  figure.code figcaption{font-family:"JetBrains Mono"; font-size:11.5px; color:var(--ink-faint); margin-bottom:7px; letter-spacing:.04em}
+  pre.code{margin:0; background:#0A1420; border:1px solid var(--line); border-radius:11px; padding:16px 17px; overflow-x:auto; font-size:13.5px; line-height:1.68}
+  pre.code .cm{color:#5E7C9B; font-style:italic}
+  pre.code .kw{color:#6FB7FF}
+  pre.code .bi{color:var(--cyan)}
+  pre.code .st{color:var(--amber)}
 
-            <section id="matrix-operations" class="mb-16 scroll-mt-24">
-                <h3 class="text-2xl font-semibold text-slate-800 mb-4">1.2 Advanced Matrix Operations & Properties</h3>
-                <p class="text-slate-600 mb-4">
-                    A matrix $A \in \mathbb{R}^{m \times n}$ is a 2D array. In Data Science, we often denote the feature matrix as $X$, where $m$ rows represent samples and $n$ columns represent features.
-                </p>
-                
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Matrix Rank and Linear Independence</h4>
-                <p class="text-slate-600 mb-4">
-                    The <strong>rank</strong> of a matrix is the maximum number of linearly independent columns (or rows). If a feature column in your dataset is just a perfect multiple of another column (e.g., one column is weight in kg, another is weight in lbs), it adds no new information. This matrix is <strong>rank-deficient</strong>. A matrix with maximum possible rank is called <strong>full rank</strong>.
-                </p>
+  .example{margin:24px 0; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:rgba(11,21,33,.4)}
+  .example .ex-head{padding:11px 18px; border-bottom:1px solid var(--line-soft); font-family:"JetBrains Mono"; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--violet); display:flex; align-items:center; gap:9px}
+  .example .ex-head::before{content:"▶"; font-size:9px; color:var(--violet)}
+  .example .ex-body{padding:16px 18px}
+  .example .ex-body p{margin:10px 0; font-size:15.5px}
+  .example .ex-body p:first-child{margin-top:0}
+  .trace{font-family:"JetBrains Mono"; font-size:12.5px; line-height:1.95; background:#0A1420; border:1px solid var(--line-soft); border-radius:9px; padding:12px 14px; margin:12px 0; overflow-x:auto; color:var(--ink-dim); white-space:pre}
+  .trace .hl{color:var(--cyan)} .trace .am{color:var(--amber)} .trace .gd{color:var(--green)} .trace .mut{color:var(--ink-faint)} .trace .ro{color:var(--rose)}
 
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Inverse and Pseudo-Inverse</h4>
-                <p class="text-slate-600 mb-4">
-                    The <strong>inverse</strong> of a square matrix $A$, denoted $A^{-1}$, satisfies $AA^{-1} = A^{-1}A = I$ (the identity matrix). An inverse only exists if the matrix is square and full rank (its determinant $\det(A) \neq 0$).
-                </p>
-                <p class="text-slate-600 mb-4">
-                    However, feature matrices $X$ are rarely square. To solve systems where matrices aren't invertible, we use the <strong>Moore-Penrose Pseudo-Inverse</strong> ($A^+$). For a matrix with linearly independent columns, it is calculated as:
-                </p>
-                <div class="math-block">
-                $$A^+ = (A^T A)^{-1} A^T$$
-                </div>
+  table.cx{width:100%; border-collapse:collapse; margin:18px 0; border:1px solid var(--line); border-radius:11px; overflow:hidden}
+  table.cx th,table.cx td{padding:10px 13px; text-align:left; border-bottom:1px solid var(--line-soft); font-size:14px; vertical-align:top}
+  table.cx th{font-family:"JetBrains Mono"; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); background:rgba(10,20,32,.5)}
+  table.cx td.m{font-family:"JetBrains Mono"; color:var(--cyan); white-space:nowrap}
+  table.cx tr:last-child td{border-bottom:none}
 
-                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
-                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
-                        Real World ML: Ordinary Least Squares (OLS)
-                    </h4>
-                    <p class="text-sm text-emerald-900">
-                        In Linear Regression, we want to find weights $\mathbf{w}$ such that $X\mathbf{w} \approx \mathbf{y}$. To minimize the Mean Squared Error, we can use calculus to find the exact analytical solution. The exact closed-form solution utilizes the pseudo-inverse:
-                    </p>
-                    <div class="math-block text-emerald-900 text-sm">
-                        $$\mathbf{w}^* = (X^T X)^{-1} X^T \mathbf{y}$$
-                    </div>
-                    <p class="text-sm text-emerald-900 mt-2">
-                        If features are highly correlated (multicollinearity), $(X^T X)$ becomes nearly singular (determinant approaches zero), making the inverse numerically unstable. This is why data scientists drop redundant features or use Ridge Regression (which adds a penalty term $\lambda I$ to make it invertible: $(X^T X + \lambda I)^{-1}$).
-                    </p>
-                </div>
-            </section>
+  .checkset{margin:24px 0 6px}
+  .checkset .pcap{font-family:"JetBrains Mono"; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:12px}
+  .qa{display:flex; gap:13px; padding:13px 14px; border:1px solid var(--line-soft); border-radius:10px; margin-bottom:10px; background:rgba(11,21,33,.4); transition:border-color .15s,background .15s}
+  .qa.done{border-color:rgba(91,214,160,.35); background:rgba(91,214,160,.05)}
+  .qa .cbx{width:21px;height:21px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;cursor:pointer;flex:none;background:none;color:transparent;transition:all .15s;margin-top:1px}
+  .qa.done .cbx{background:var(--green);border-color:var(--green);color:#062014}
+  .qa .cbx:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .qabody{flex:1}
+  .qa .q{margin:0; font-size:15.5px; color:var(--ink); font-weight:500}
+  .qa .reveal{margin-top:9px; font-family:"JetBrains Mono"; font-size:11.5px; color:var(--cyan); background:none; border:1px solid var(--line-soft); padding:4px 11px; border-radius:7px; cursor:pointer; letter-spacing:.04em}
+  .qa .reveal:hover{border-color:var(--cyan)}
+  .qa .ans{display:none; margin-top:11px; padding-top:11px; border-top:1px solid var(--line-soft); font-size:14.5px; color:var(--ink-dim)}
+  .qa .ans.show{display:block}
+  .qa .ans p{margin:0; font-size:14.5px; color:var(--ink-dim)}
 
-            <section id="eigen-pca" class="mb-16 scroll-mt-24">
-                <h3 class="text-2xl font-semibold text-slate-800 mb-4">1.3 Eigendecomposition and SVD</h3>
-                <p class="text-slate-600 mb-4">
-                    Matrix multiplication generally transforms a vector by rotating and stretching it. An <strong>eigenvector</strong> $\mathbf{v}$ is a special vector for a square matrix $A$ that only gets stretched (by a factor called the <strong>eigenvalue</strong> $\lambda$) but does not change its direction.
-                </p>
-                <div class="math-block">
-                $$A\mathbf{v}=\lambda\mathbf{v}$$
-                </div>
+  .chapnav{display:flex; justify-content:space-between; gap:14px; margin:40px 0 0}
+  .chapnav a{font-family:"JetBrains Mono"; font-size:13px; color:var(--ink-dim); border:1px solid var(--line-soft); padding:10px 15px; border-radius:9px; max-width:48%}
+  .chapnav a:hover{border-color:var(--cyan); color:var(--ink); text-decoration:none}
+  .chapnav a small{display:block; color:var(--ink-faint); font-size:10px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:2px}
+  .chapnav a.next{text-align:right; margin-left:auto}
 
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Singular Value Decomposition (SVD)</h4>
-                <p class="text-slate-600 mb-4">
-                    Eigendecomposition only works for square matrices. SVD is the ultimate generalization that applies to <em>any</em> $m \times n$ matrix $A$. It decomposes $A$ into three matrices:
-                </p>
-                <div class="math-block">
-                $$A = U \Sigma V^T$$
-                </div>
-                <ul class="list-disc pl-6 space-y-2 text-slate-600 mb-6">
-                    <li>$U$ ($m \times m$): Orthogonal matrix containing the <strong>Left Singular Vectors</strong>.</li>
-                    <li>$\Sigma$ ($m \times n$): Diagonal matrix containing the <strong>Singular Values</strong> (square roots of the eigenvalues of $A^T A$). These are sorted from largest to smallest, representing "importance".</li>
-                    <li>$V^T$ ($n \times n$): Orthogonal matrix containing the <strong>Right Singular Vectors</strong>.</li>
-                </ul>
+  footer{max-width:var(--measure); margin:0 auto; padding:50px 28px 70px; color:var(--ink-faint); font-size:13.5px}
 
-                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
-                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        Real World ML: Principal Component Analysis (PCA) & Image Compression
-                    </h4>
-                    <p class="text-sm text-emerald-900">
-                        PCA is used to reduce the dimensionality of data while preserving maximum variance. The principal components are exactly the columns of $V$ from the SVD of the mean-centered data matrix $X$.
-                    </p>
-                    <p class="text-sm text-emerald-900 mt-2">
-                        Furthermore, SVD is heavily used in <strong>Truncated SVD</strong> for image compression or recommendation systems. By keeping only the top $k$ largest singular values in $\Sigma$ and zeroing out the rest, we create a low-rank approximation $A_k \approx U_k \Sigma_k V_k^T$ that captures the "essence" of the data using a fraction of the memory.
-                    </p>
-                </div>
-            </section>
+  @media (prefers-reduced-motion: reduce){*{transition:none !important; scroll-behavior:auto !important}}
+  @media(max-width:980px){
+    .shell{grid-template-columns:1fr}
+    aside{position:fixed; left:0; top:0; width:300px; z-index:39; transform:translateX(-105%); transition:transform .25s}
+    aside.open{transform:none}
+    .scrim.show{display:block}
+    .menubtn{display:block}
+    main{padding-top:58px}
+  }
+</style>
 
-            <hr class="border-slate-200 mb-16">
+<div id="progressbar"></div>
+<button class="menubtn" id="menubtn">☰ Contents</button>
+<div class="scrim" id="scrim"></div>
 
-            <!-- CALCULUS -->
-            <div class="mb-12">
-                <span class="text-indigo-600 font-bold uppercase tracking-wider text-sm">Part 2</span>
-                <h2 class="text-3xl font-bold text-slate-900 mt-2">Multivariate Calculus</h2>
-                <p class="text-slate-600 mt-2">The engine of neural networks, learning, and optimization algorithms.</p>
-            </div>
-
-            <section id="derivatives" class="mb-16 scroll-mt-24">
-                <h3 class="text-2xl font-semibold text-slate-800 mb-4">2.1 Gradients, Jacobians, and Hessians</h3>
-                <p class="text-slate-600 mb-4">
-                    In ML, we rarely work with functions of a single variable $f(x)$. We optimize loss functions $L(\theta)$ parameterized by millions of variables. We rely on <strong>partial derivatives</strong>, $\frac{\partial f}{\partial x_i}$, which measure the rate of change with respect to one variable while treating all others as constants.
-                </p>
-                
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">1. The Gradient (Vector-to-Scalar)</h4>
-                <p class="text-slate-600 mb-4">
-                    For a function that maps a vector to a scalar (like a Loss function $L: \mathbb{R}^n \to \mathbb{R}$), the first derivative is a vector called the <strong>Gradient</strong>, denoted $\nabla f$. It points in the direction of steepest ascent.
-                </p>
-                <div class="math-block">
-                    $$\nabla f(\mathbf{x}) = \left[ \frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2}, \dots, \frac{\partial f}{\partial x_n} \right]^T$$
-                </div>
-
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">2. The Jacobian (Vector-to-Vector)</h4>
-                <p class="text-slate-600 mb-4">
-                    For a function that maps a vector to another vector (like a Neural Network layer $\mathbf{y} = f(\mathbf{x})$ where $f: \mathbb{R}^n \to \mathbb{R}^m$), the first derivative is an $m \times n$ matrix called the <strong>Jacobian</strong> ($J$). The element $J_{i,j}$ represents how the $i$-th output changes with respect to the $j$-th input.
-                </p>
-
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">3. The Hessian (Second Order)</h4>
-                <p class="text-slate-600 mb-4">
-                    The second derivative of a scalar-valued multivariate function is an $n \times n$ symmetric matrix called the <strong>Hessian</strong> ($H$). It captures the local curvature of the function.
-                </p>
-                <div class="math-block">
-                    $$H_{i,j} = \frac{\partial^2 f}{\partial x_i \partial x_j}$$
-                </div>
-
-                <div class="bg-amber-50 border-l-4 border-amber-500 p-5 my-6 rounded-r-lg shadow-sm">
-                    <h4 class="font-bold text-amber-800 mb-2 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                        Practice Problem 2.1
-                    </h4>
-                    <p class="text-sm text-amber-900 mb-4">Given the function $f(x, y) = 3x^2y + y^3$:</p>
-                    <ol class="list-decimal pl-5 text-sm text-amber-900 space-y-1 mb-4">
-                        <li>Find the Gradient $\nabla f(x, y)$.</li>
-                        <li>Evaluate the gradient at the point $(1, 2)$.</li>
-                    </ol>
-                    <details class="group cursor-pointer">
-                        <summary class="text-sm font-semibold text-amber-700 hover:text-amber-900 flex items-center">
-                            <span class="mr-2 group-open:hidden">▶ View Solution</span>
-                            <span class="mr-2 hidden group-open:inline">▼ Hide Solution</span>
-                        </summary>
-                        <div class="mt-4 p-4 bg-white/60 rounded text-sm text-amber-900">
-                            <p><strong>1. Partial Derivatives:</strong></p>
-                            <p>Treat $y$ as a constant and differentiate w.r.t $x$: $\frac{\partial f}{\partial x} = 6xy$</p>
-                            <p>Treat $x$ as a constant and differentiate w.r.t $y$: $\frac{\partial f}{\partial y} = 3x^2 + 3y^2$</p>
-                            <p>Gradient Vector: $\nabla f(x, y) = \begin{bmatrix} 6xy \\ 3x^2 + 3y^2 \end{bmatrix}$</p>
-                            <br>
-                            <p><strong>2. Evaluate at $(1, 2)$:</strong></p>
-                            <p>Plug in $x=1, y=2$:</p>
-                            <p>$\nabla f(1, 2) = \begin{bmatrix} 6(1)(2) \\ 3(1)^2 + 3(2)^2 \end{bmatrix} = \begin{bmatrix} 12 \\ 3 + 12 \end{bmatrix} = \begin{bmatrix} 12 \\ 15 \end{bmatrix}$</p>
-                        </div>
-                    </details>
-                </div>
-            </section>
-
-            <section id="chain-rule" class="mb-16 scroll-mt-24">
-                <h3 class="text-2xl font-semibold text-slate-800 mb-4">2.2 The Chain Rule and Computational Graphs</h3>
-                <p class="text-slate-600 mb-4">
-                    Modern deep neural networks are composed of dozens or hundreds of sequential layers. Mathematically, this is a nested composite function: $y = f(g(h(x)))$. To update the weights in layer $h$, we must calculate how the final loss changes with respect to $h$. We use the <strong>Chain Rule</strong>:
-                </p>
-                <div class="math-block">
-                $$\frac{\partial z}{\partial x}=\frac{\partial z}{\partial y}\cdot\frac{\partial y}{\partial x}$$
-                </div>
-                
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Backpropagation is just the Chain Rule</h4>
-                <p class="text-slate-600 mb-4">
-                    Libraries like PyTorch use <strong>Automatic Differentiation (Autograd)</strong> via computational graphs. During the "Forward Pass", operations are recorded as nodes in a directed graph. During the "Backward Pass", the chain rule is applied backward from the output node (Loss) to the input nodes (Weights), multiplying local gradients along the edges.
-                </p>
-
-                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
-                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        Real World ML: Derivative of the Sigmoid Function
-                    </h4>
-                    <p class="text-sm text-emerald-900">
-                        The Sigmoid activation function $\sigma(x) = \frac{1}{1 + e^{-x}}$ is ubiquitous in classification. Using the quotient and chain rules, its derivative evaluates to a beautifully simple form used heavily in backpropagation algorithms:
-                    </p>
-                    <div class="math-block text-emerald-900 text-sm">
-                        $$\frac{d}{dx}\sigma(x) = \sigma(x)(1 - \sigma(x))$$
-                    </div>
-                    <p class="text-sm text-emerald-900 mt-2">
-                        Notice that the maximum value of this derivative is $0.25$ (when $\sigma(x)=0.5$). If you have a deep network with many sigmoid layers, multiplying many gradients $< 0.25$ via the chain rule causes the gradient to shrink exponentially to zero. This is the infamous <strong>Vanishing Gradient Problem</strong>, which led to the adoption of ReLU activations.
-                    </p>
-                </div>
-            </section>
-
-            <section id="gradient-descent" class="mb-16 scroll-mt-24">
-                <h3 class="text-2xl font-semibold text-slate-800 mb-4">2.3 Advanced Optimization Algorithms</h3>
-                <p class="text-slate-600 mb-4">
-                    <strong>Gradient Descent (GD)</strong> iteratively minimizes a loss function $L(\theta)$ by updating parameters $\theta$ in the opposite direction of the gradient.
-                </p>
-                <div class="math-block">
-                $$\theta_{t+1} = \theta_t - \eta \nabla L(\theta_t)$$
-                </div>
-                <p class="text-slate-600 mb-4">
-                    Where $\eta$ is the learning rate. However, standard "Vanilla" GD struggles with noisy data, saddle points, and narrow ravines in the loss landscape.
-                </p>
-
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">1. SGD with Momentum</h4>
-                <p class="text-slate-600 mb-4">
-                    Instead of relying solely on the current gradient, Momentum simulates the physical property of inertia. It keeps a running average of past gradients. This dampens oscillations and accelerates convergence.
-                </p>
-                <div class="math-block text-sm">
-                $$v_{t+1} = \beta v_t + (1 - \beta)\nabla L(\theta_t)$$
-                $$\theta_{t+1} = \theta_t - \eta v_{t+1}$$
-                </div>
-
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">2. Adam (Adaptive Moment Estimation)</h4>
-                <p class="text-slate-600 mb-4">
-                    Adam is the default optimizer for most deep learning models. It maintains both a moving average of the gradient (1st moment, like Momentum) and the squared gradient (2nd moment, like RMSProp). It effectively computes an individualized adaptive learning rate for every single parameter.
-                </p>
-            </section>
-
-            <hr class="border-slate-200 mb-16">
-
-            <!-- PROBABILITY & STATISTICS -->
-            <div class="mb-12">
-                <span class="text-indigo-600 font-bold uppercase tracking-wider text-sm">Part 3</span>
-                <h2 class="text-3xl font-bold text-slate-900 mt-2">Probability & Statistics</h2>
-                <p class="text-slate-600 mt-2">The framework for quantifying uncertainty, handling noise, and making inferences from data.</p>
-            </div>
-
-            <section id="distributions" class="mb-16 scroll-mt-24">
-                <h3 class="text-2xl font-semibold text-slate-800 mb-4">3.1 Core ML Distributions & Multivariate Gaussians</h3>
-                <p class="text-slate-600 mb-4">
-                    Machine learning is fundamentally about estimating probability distributions. We map data to probability spaces using Probability Density Functions (PDFs) for continuous variables or Probability Mass Functions (PMFs) for discrete ones.
-                </p>
-                <ul class="list-disc pl-6 space-y-3 text-slate-600 mb-6">
-                    <li><strong>Bernoulli / Binomial:</strong> Used for binary classification (e.g., Logistic Regression output).</li>
-                    <li><strong>Poisson:</strong> Used for modeling the number of discrete events occurring in a fixed interval of time (e.g., website clicks per hour).</li>
-                    <li><strong>Multivariate Normal (Gaussian):</strong> The most important distribution in ML. It generalizes the 1D bell curve to high dimensions. Instead of a single mean $\mu$ and variance $\sigma^2$, it uses a mean vector $\boldsymbol{\mu}$ and a covariance matrix $\Sigma$.</li>
-                </ul>
-                
-                <div class="math-block bg-slate-50 p-4 rounded-lg border border-slate-100 overflow-x-auto">
-                    <p class="text-sm font-semibold mb-2">Multivariate Gaussian PDF:</p>
-                    $$f(\mathbf{x}) = \frac{1}{\sqrt{(2\pi)^k |\Sigma|}} \exp\left(-\frac{1}{2}(\mathbf{x}-\boldsymbol{\mu})^T\Sigma^{-1}(\mathbf{x}-\boldsymbol{\mu})\right)$$
-                </div>
-
-                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
-                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                        Real World ML: Anomaly Detection
-                    </h4>
-                    <p class="text-sm text-emerald-900">
-                        Imagine monitoring server clusters. You have hundreds of metrics (CPU load, memory usage, network traffic). You can fit a Multivariate Gaussian distribution to your normal operational data by calculating the mean vector $\boldsymbol{\mu}$ and covariance matrix $\Sigma$. 
-                        <br><br>
-                        When a new data point $\mathbf{x}_{new}$ arrives in real-time, you plug it into the PDF formula above. If the resulting probability $p(\mathbf{x}_{new}) < \epsilon$ (an extremely low threshold), the system flags it as an anomaly or cyber-attack, because normal data points rarely fall that far from the mean distribution in high-dimensional space.
-                    </p>
-                </div>
-            </section>
-
-            <section id="expectation-variance" class="mb-16 scroll-mt-24">
-                <h3 class="text-2xl font-semibold text-slate-800 mb-4">3.2 Expectation, Variance, and the Covariance Matrix</h3>
-                <p class="text-slate-600 mb-4">
-                    <strong>Expectation ($\mathbb{E}[X]$):</strong> The long-run average. A key property is <em>Linearity of Expectation</em>: $\mathbb{E}[aX + bY] = a\mathbb{E}[X] + b\mathbb{E}[Y]$, which holds true even if $X$ and $Y$ are correlated!
-                </p>
-                <p class="text-slate-600 mb-4">
-                    <strong>Variance ($\text{Var}(X)$):</strong> The expected squared deviation from the mean. It measures the "spread" or uncertainty.
-                </p>
-                <div class="math-block">
-                $$\text{Var}(X) = \mathbb{E}[(X - \mathbb{E}[X])^2] = \mathbb{E}[X^2] - (\mathbb{E}[X])^2$$
-                </div>
-
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Covariance and Correlation</h4>
-                <p class="text-slate-600 mb-4">
-                    Covariance measures how two variables vary jointly. If large values of $X$ correspond to large values of $Y$, covariance is positive.
-                </p>
-                <div class="math-block">
-                $$\text{Cov}(X,Y) = \mathbb{E}[(X-\mathbb{E}[X])(Y-\mathbb{E}[Y])]$$
-                </div>
-                <p class="text-slate-600 mb-4">
-                    Because Covariance depends on the scale of the variables (e.g., dollars vs pennies), we usually normalize it by the standard deviations to get the <strong>Pearson Correlation Coefficient ($\rho$)</strong>, which is bounded between $-1$ and $1$:
-                </p>
-                <div class="math-block">
-                $$\rho_{X,Y} = \frac{\text{Cov}(X,Y)}{\sigma_X \sigma_Y}$$
-                </div>
-                <p class="text-slate-600 mb-4">
-                    In ML, we compute the <strong>Covariance Matrix</strong> ($\Sigma$) for all features. The diagonal elements are the variances of individual features, and the off-diagonal elements are the covariances between feature pairs.
-                </p>
-            </section>
-
-            <section id="bayes-theorem" class="mb-16 scroll-mt-24">
-                <h3 class="text-2xl font-semibold text-slate-800 mb-4">3.3 Bayes' Theorem, MLE, and MAP Inference</h3>
-                <p class="text-slate-600 mb-4">
-                    Bayesian statistics interprets probability as a "degree of belief." Bayes' Theorem tells us mathematically how to update our prior beliefs when we observe new evidence/data.
-                </p>
-                <div class="math-block bg-slate-50 p-6 rounded-lg border border-slate-100 shadow-sm">
-                $$P(\theta|\text{Data})=\frac{P(\text{Data}|\theta)P(\theta)}{P(\text{Data})}$$
-                </div>
-                <ul class="list-none space-y-2 mt-4 text-slate-600 text-sm mb-6">
-                    <li>$P(\theta|\text{Data})$: <strong>Posterior</strong> - Our updated belief about the model parameters $\theta$ after seeing data.</li>
-                    <li>$P(\text{Data}|\theta)$: <strong>Likelihood</strong> - How probable the data is, assuming specific parameters $\theta$.</li>
-                    <li>$P(\theta)$: <strong>Prior</strong> - Our assumption about parameters $\theta$ before seeing any data.</li>
-                    <li>$P(\text{Data})$: <strong>Evidence</strong> - Normalizing constant (often computationally intractable to compute directly).</li>
-                </ul>
-                
-                <h4 class="text-xl font-semibold text-slate-800 mt-8 mb-3">Maximum Likelihood Estimation (MLE)</h4>
-                <p class="text-slate-600 mb-4">
-                    MLE is a frequentist approach. It assumes we know nothing prior, so we just want to find the parameters $\theta$ that maximize the Likelihood $P(\text{Data}|\theta)$. It is the driving force behind most standard loss functions (e.g., Cross-Entropy loss is derived from MLE).
-                </p>
-
-                <h4 class="text-xl font-semibold text-slate-800 mt-6 mb-3">Maximum A Posteriori (MAP)</h4>
-                <p class="text-slate-600 mb-4">
-                    MAP is a Bayesian approach. Instead of just maximizing the likelihood, it maximizes the numerator of Bayes' theorem: Likelihood $\times$ Prior. This allows us to inject external domain knowledge into our models.
-                </p>
-                <div class="math-block">
-                $$\hat{\theta}_{MAP} = \text{arg max}_{\theta} \left[ P(\text{Data}|\theta) \times P(\theta) \right]$$
-                </div>
-
-                <div class="bg-emerald-50 border-l-4 border-emerald-500 p-5 my-6 rounded-r-lg shadow-sm">
-                    <h4 class="font-bold text-emerald-800 mb-2 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                        Real World ML: Regularization is just Bayesian MAP
-                    </h4>
-                    <p class="text-sm text-emerald-900">
-                        When training a model like Neural Networks or Linear Regression, you often apply $L_2$ Regularization (Weight Decay) to prevent overfitting by penalizing large weights.
-                    </p>
-                    <p class="text-sm text-emerald-900 mt-2">
-                        Mathematically, <strong>$L_2$ Regularization is exactly equivalent to performing MAP estimation where you place a Gaussian Prior distribution with mean zero on your weights</strong>. You are injecting the "belief" ($P(\theta)$) that weights should naturally be close to zero. The model is forced to balance fitting the data (Likelihood) against keeping the weights small (Prior). 
-                        <br>Similarly, $L_1$ Regularization (Lasso) is equivalent to MAP with a Laplace prior!
-                    </p>
-                </div>
-
-                <div class="bg-amber-50 border-l-4 border-amber-500 p-5 my-6 rounded-r-lg shadow-sm">
-                    <h4 class="font-bold text-amber-800 mb-2 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                        Practice Problem 3.3
-                    </h4>
-                    <p class="text-sm text-amber-900 mb-4">A rare disease affects 1% of the population ($P(D) = 0.01$). A test for this disease is 99% accurate at detecting it if you have it ($P(Pos | D) = 0.99$, True Positive), but it also has a 5% false positive rate ($P(Pos | \text{No } D) = 0.05$).</p>
-                    <p class="text-sm text-amber-900 mb-4">If you test positive, what is the actual probability that you have the disease? $P(D | Pos)$</p>
-                    <details class="group cursor-pointer">
-                        <summary class="text-sm font-semibold text-amber-700 hover:text-amber-900 flex items-center">
-                            <span class="mr-2 group-open:hidden">▶ View Solution</span>
-                            <span class="mr-2 hidden group-open:inline">▼ Hide Solution</span>
-                        </summary>
-                        <div class="mt-4 p-4 bg-white/60 rounded text-sm text-amber-900">
-                            <p>We use Bayes' Theorem:</p>
-                            <p class="my-2">$P(D | Pos) = \frac{P(Pos | D) \times P(D)}{P(Pos)}$</p>
-                            <p>First, find the total probability of testing positive, $P(Pos)$ using the Law of Total Probability:</p>
-                            <p class="my-2">$P(Pos) = [P(Pos | D) \times P(D)] + [P(Pos | \text{No } D) \times P(\text{No } D)]$</p>
-                            <p class="my-2">$P(Pos) = (0.99 \times 0.01) + (0.05 \times 0.99) = 0.0099 + 0.0495 = 0.0594$</p>
-                            <br>
-                            <p>Now, plug it into the numerator:</p>
-                            <p class="my-2">$P(D | Pos) = \frac{0.0099}{0.0594} \approx 0.1667$</p>
-                            <p class="mt-3 font-semibold">Result: Even with a positive test, you only have about a 16.67% chance of actually having the disease! This is the Base Rate Fallacy, demonstrating why priors ($P(D)$) are so crucial.</p>
-                        </div>
-                    </details>
-                </div>
-            </section>
-
-            <!-- Footer -->
-            <footer class="mt-20 pt-8 border-t border-slate-200 text-center text-slate-500 text-sm">
-                <p>Designed for GitHub Pages. Generated as a comprehensive single-file interactive textbook.</p>
-            </footer>
-
-        </main>
+<div class="shell">
+  <aside id="sidebar">
+    <div class="booklabel"><span class="glyph">∑</span><b>The Math Map</b></div>
+    <p class="booksub">math for ML interviews · readable edition</p>
+    <ul class="toc" id="toc"></ul>
+    <div class="sidemeter">
+      <div class="row"><span>CONCEPTS MASTERED</span><b><span id="solvedN">0</span>/<span id="totalN">0</span></b></div>
+      <div class="bar"><i id="meterFill"></i></div>
+      <button id="resetBtn">reset progress</button>
     </div>
+  </aside>
 
-    <!-- Interactive JavaScript -->
-    <script>
-        // Mobile Sidebar Toggle
-        const menuToggle = document.getElementById('menu-toggle');
-        const sidebar = document.getElementById('sidebar');
+  <main>
+    <div class="reading">
+      <section class="cover" id="cover">
+        <span class="eyebrow">Linear algebra · calculus · statistics</span>
+        <h1>Stop fearing the math.<br>Start <span class="hl">seeing</span> it.</h1>
+        <p class="tag">The math behind machine learning is a small, knowable core — vectors, gradients, distributions. This book teaches it the way interviews test it: through pictures and worked numbers, not proofs. Every idea is tied back to a model you'll actually build.</p>
+        <div class="meta">
+          <span><b>17</b> chapters</span>
+          <span><b>3</b> fields</span>
+          <span>NumPy throughout</span>
+          <span>for <b>DS / ML interviews</b></span>
+        </div>
+        <div class="howto">
+          <h4>How to read this</h4>
+          <p>Each chapter opens with the intuition — what the object <em>is</em> and why a model cares — then walks a concrete numeric example by hand before showing the NumPy. You don't need to memorize formulas; you need to picture them and explain them out loud. End each chapter with the self-check questions; they're phrased the way an interviewer would ask, and the margin meter tracks the ones you've nailed.</p>
+        </div>
+      </section>
 
-        menuToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('-translate-x-full');
-        });
+      <div id="chapters"></div>
 
-        // Close sidebar when clicking a link on mobile
-        const sidebarLinks = sidebar.querySelectorAll('a');
-        sidebarLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (window.innerWidth < 1024) { // lg breakpoint in Tailwind
-                    sidebar.classList.add('-translate-x-full');
-                }
-            });
-        });
+      <footer>
+        <b style="color:var(--ink-dim)">The Math Map</b> — a readable guide to ML interview math.<br>
+        Companion to <b>The Pattern Map</b> (data structures &amp; algorithms). The goal isn't to re-derive everything; it's to understand each idea well enough to explain it simply and recognize it inside a model. Progress is saved to this page.
+      </footer>
+    </div>
+  </main>
+</div>
 
-        // Intersection Observer for Active States in Sidebar
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('nav ul li a');
+<script>
+/* block types: {p,lead}, {h,mk}, {eqb}, {key}, {pit}, {use:[]}, {code,cap},
+   {ex:{title,html}}, {cx:{head,rows}}, {check:[{q,a}]} */
+const CHAPTERS = [
+/* ================= LINEAR ALGEBRA ================= */
+{
+ id:"vectors", part:"Linear Algebra", title:"Vectors", sub:"A data point, and a direction in space.",
+ body:[
+  {p:"Everything in machine learning starts as a vector — an ordered list of numbers. A house becomes <span class='eq'>[size, bedrooms, age]</span>; a word becomes a 300-number embedding; an image becomes thousands of pixel values in a row. Geometrically, a vector is both a <em>point</em> in space and an <em>arrow</em> from the origin to that point, and nearly every operation you'll do has a geometric meaning worth holding onto.", lead:true},
+  {h:"The three operations that matter", mk:"§1"},
+  {p:"<b>Addition</b> combines vectors tip-to-tail. <b>Scalar multiplication</b> stretches or shrinks one (and flips it if negative). The star is the <b>dot product</b>: multiply matching components and add them up. It collapses two vectors into a single number measuring how much they point the same way."},
+  {eqb:"a · b = a₁b₁ + a₂b₂ + … + aₙbₙ = ‖a‖ ‖b‖ cos θ"},
+  {p:"That second form is the key insight: the dot product equals the product of the lengths times the cosine of the angle between them. So positive means the vectors broadly agree, zero means perpendicular, negative means they oppose. The <b>norm</b> (length) is just a vector's dot product with itself, square-rooted: <span class='eq'>‖a‖ = √(a · a)</span>."},
+  {key:"The dot product is the atom of machine learning. A neuron computes <span class='eq'>w · x + b</span> — a dot product. Similarity between embeddings is a dot product. The whole forward pass of a network is dot products stacked into matrices. Master this one operation and the rest is bookkeeping."},
+  {h:"Worked example — cosine similarity", mk:"§2"},
+  {ex:{title:"Angle between a = [1, 2] and b = [3, 1]", html:
+    "<div class='trace'>dot:   a·b = (1)(3) + (2)(1) = <span class='hl'>5</span>\nnorms: ‖a‖ = √(1+4)  = √5  ≈ 2.236\n       ‖b‖ = √(9+1)  = √10 ≈ 3.162\n\ncos θ = 5 / (2.236 × 3.162) = 5 / 7.071 ≈ <span class='am'>0.707</span>\nθ = arccos(0.707) ≈ <span class='gd'>45°</span></div>"+
+    "<p>Cosine similarity (that <span class='eq'>0.707</span>) is what recommender systems and search engines use to compare items: it ignores magnitude and asks only “do these point the same way?” Two documents of very different lengths can still be near-identical in direction.</p>"
+  }},
+  {code:
+`import numpy as np
+a = np.array([1, 2])
+b = np.array([3, 1])
 
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.2 // Trigger when 20% of section is visible (better for long sections)
-        };
+dot = a @ b                      # 5  (the @ operator is dot product)
+cos = dot / (np.linalg.norm(a) * np.linalg.norm(b))   # 0.707
+dist = np.linalg.norm(a - b)     # Euclidean (L2) distance between points`, cap:"vectors.py — dot product, cosine, distance"},
+  {use:["Cosine similarity for embeddings, search, and recommenders","kNN and clustering, which rank points by distance","Every linear layer / logistic-regression score is a dot product","L1 vs L2 norms as regularizers (Lasso vs Ridge)","Normalizing features so no single dimension dominates distances"]},
+  {pit:"In very high dimensions, intuition breaks: distances between random points all become similar (the “curse of dimensionality”), which is why cosine similarity often beats raw Euclidean distance for embeddings. Keep L1 (sum of absolute values) and L2 (Euclidean) norms straight — they pull models in different directions as penalties."},
+  {check:[
+    {q:"Why is the dot product zero for two perpendicular vectors?",a:"<p>Because <span class='eq'>a · b = ‖a‖‖b‖cos θ</span>, and at 90° the cosine is 0. A zero dot product (for nonzero vectors) is the algebraic signature of orthogonality.</p>"},
+    {q:"When would you prefer cosine similarity over Euclidean distance?",a:"<p>When magnitude shouldn't matter — only direction. Text and embedding vectors vary in length with document size or word frequency; cosine compares orientation, so a short and a long document on the same topic still score as similar.</p>"},
+    {q:"What does the L2 norm of a vector represent geometrically?",a:"<p>Its length — the straight-line distance from the origin to the point, <span class='eq'>√(Σ aᵢ²)</span>: the Pythagorean theorem generalized to n dimensions.</p>"}
+  ]}
+ ]
+},
+{
+ id:"matrices", part:"Linear Algebra", title:"Matrices & Multiplication", sub:"Data in a grid, and transformations of space.",
+ body:[
+  {p:"A matrix wears two hats. As <em>data</em>, it's a table: each row a sample, each column a feature — your whole dataset is one matrix <span class='eq'>X</span>. As an <em>operator</em>, a matrix is a function that takes a vector and returns a new one, stretching, rotating, or projecting space. Matrix multiplication is how you apply that function, or chain several together.", lead:true},
+  {h:"How multiplication actually works", mk:"§1"},
+  {p:"To multiply <span class='eq'>A</span> (m×n) by <span class='eq'>B</span> (n×p), the inner dimensions must match, and the result is m×p. Each output entry is the dot product of a row of <span class='eq'>A</span> with a column of <span class='eq'>B</span>. A second view: <span class='eq'>Ax</span> is a weighted combination of <span class='eq'>A</span>'s columns, weighted by <span class='eq'>x</span>."},
+  {ex:{title:"A 2×2 matrix times a vector", html:
+    "<div class='trace'>A = [ 2  1 ]      x = [ 1 ]\n    [ 0  3 ]          [ 4 ]\n\nrow 0 · x = (2)(1) + (1)(4) = <span class='hl'>6</span>\nrow 1 · x = (0)(1) + (3)(4) = <span class='hl'>12</span>\n\nA x = [ 6, 12 ]   <span class='mut'># the vector, transformed</span></div>"+
+    "<p>Read it as a transformation: <span class='eq'>A</span> moved the point <span class='eq'>(1, 4)</span> to <span class='eq'>(6, 12)</span>. Read it as combination: the result is <span class='eq'>1·[2,0] + 4·[1,3]</span> — one of each column, weighted by <span class='eq'>x</span>. Both views are correct and both are useful.</p>"
+  }},
+  {code:
+`import numpy as np
+A = np.array([[2, 1],
+              [0, 3]])
+x = np.array([1, 4])
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const currentId = entry.target.getAttribute('id');
-                    
-                    navLinks.forEach(link => {
-                        link.classList.remove('bg-indigo-50', 'text-indigo-700', 'font-semibold');
-                        if (link.getAttribute('href') === `#${currentId}`) {
-                            link.classList.add('bg-indigo-50', 'text-indigo-700', 'font-semibold');
-                        }
-                    });
-                }
-            });
-        }, observerOptions);
+A @ x          # [6, 12]   matrix-vector product
+A @ A          # matrix-matrix product
+A.T            # transpose: rows <-> columns
+np.eye(2)      # 2x2 identity (the "do nothing" matrix)`, cap:"matrices.py — @ is matmul, not elementwise"},
+  {key:"Matrix multiplication is <em>not</em> commutative: <span class='eq'>AB ≠ BA</span> in general — order is meaning, because applying B then A differs from A then B. And <span class='eq'>A @ B</span> (matmul) is a completely different operation from <span class='eq'>A * B</span> (elementwise) in NumPy. Conflating them is the most common bug in ML code."},
+  {use:["Storing a dataset as rows × features and batching computation","A linear / dense layer: <span class='eq'>output = W x + b</span>","Geometric transforms — rotation, scaling, projection","Composing operations by multiplying their matrices","Covariance, adjacency, and transition matrices"]},
+  {pit:"Dimension mismatches cause most matmul errors — track shapes obsessively. When a model misbehaves, print <code>.shape</code> first. And mind the transpose: <span class='eq'>XᵀX</span> (features×features) and <span class='eq'>XXᵀ</span> (samples×samples) are very different matrices."},
+  {check:[
+    {q:"Why isn't matrix multiplication commutative?",a:"<p>A matrix is a transformation, and order matters: rotating then scaling generally lands somewhere different than scaling then rotating. The shapes may not even permit both <span class='eq'>AB</span> and <span class='eq'>BA</span>.</p>"},
+    {q:"What's the difference between A @ B and A * B in NumPy?",a:"<p><code>A @ B</code> is true matrix multiplication (dot products of rows and columns). <code>A * B</code> is elementwise — entries in the same position multiplied, requiring matching or broadcastable shapes. Different questions entirely.</p>"},
+    {q:"A dense layer computes Wx + b. What are the shapes?",a:"<p>If <span class='eq'>x</span> has <span class='eq'>n</span> features and the layer has <span class='eq'>m</span> units, then <span class='eq'>W</span> is <span class='eq'>m×n</span>, <span class='eq'>Wx</span> is length <span class='eq'>m</span>, and bias <span class='eq'>b</span> is length <span class='eq'>m</span>. It maps n-dim input to m-dim output.</p>"}
+  ]}
+ ]
+},
+{
+ id:"rank", part:"Linear Algebra", title:"Rank, Span & Independence", sub:"How much real information a matrix carries.",
+ body:[
+  {p:"Not every column of a matrix adds something new. If one feature is just two others added together, it carries no fresh information — it's redundant. <em>Rank</em> measures how many genuinely independent directions a matrix has, and that number quietly governs whether a regression can be solved, whether a matrix can be inverted, and how far your data can really “reach.”", lead:true},
+  {h:"Span, independence, rank", mk:"§1"},
+  {p:"The <b>span</b> of a set of vectors is every point you can reach by scaling and adding them. Vectors are <b>linearly independent</b> if none is a combination of the others — each adds a new direction. The <b>rank</b> of a matrix is the number of independent columns (equivalently, rows): the true dimensionality of the space its columns span."},
+  {ex:{title:"Spotting redundancy", html:
+    "<div class='trace'>columns [1,2] and [2,4]:\n   [2,4] = 2 × [1,2]   <span class='ro'>dependent!</span>\n   they lie on the SAME line -> rank 1\n\ncolumns [1,2] and [3,1]:\n   no scalar turns one into the other\n   they span the whole plane -> <span class='gd'>rank 2</span></div>"+
+    "<p>Two vectors on the same line span only a line, however you combine them. Two pointing different ways span a whole plane. Rank counts those independent directions — and a rank-deficient matrix has collapsed dimensions it can never recover.</p>"
+  }},
+  {key:"A square matrix is <em>invertible</em> exactly when it has full rank (no redundant directions), which is the same as having a nonzero determinant. Rank-deficiency is why some systems have no unique solution and why some matrices can't be inverted — the information to undo them simply isn't there."},
+  {code:
+`import numpy as np
+A = np.array([[1, 2],
+              [2, 4]])
+np.linalg.matrix_rank(A)   # 1  -> rank deficient, columns collinear
+np.linalg.det(A)           # 0  -> not invertible
 
-        sections.forEach(section => {
-            observer.observe(section);
-        });
+B = np.array([[1, 3],[2, 1]])
+np.linalg.matrix_rank(B)   # 2  -> full rank, invertible`, cap:"rank.py — rank and invertibility go together"},
+  {use:["Diagnosing multicollinearity — correlated features make XᵀX rank-deficient","Knowing when a linear system has a unique solution","Why ordinary least squares needs full-rank features","Effective dimensionality before and after feature engineering","Understanding what PCA discards (near-zero-rank directions)"]},
+  {pit:"In regression, two highly correlated features make <span class='eq'>XᵀX</span> nearly singular, so its inverse is numerically unstable — coefficients swing wildly and lose meaning. Fixes: drop a feature, combine them, or add regularization (ridge) to restore invertibility. Watch for this whenever coefficients look absurd."},
+  {check:[
+    {q:"What does it mean for a matrix to be 'rank deficient'?",a:"<p>Its columns (or rows) aren't all independent — at least one is a combination of the others, so it spans fewer dimensions than its size suggests. A square rank-deficient matrix has determinant 0 and no inverse.</p>"},
+    {q:"How does multicollinearity connect to rank?",a:"<p>Highly correlated features are nearly linearly dependent, pushing <span class='eq'>XᵀX</span> toward singular. Its inverse becomes unstable, so OLS coefficients become huge and erratic. Regularization or dropping a feature restores stability.</p>"},
+    {q:"Why does a matrix need full rank to be invertible?",a:"<p>Inverting means uniquely undoing the transformation. A rank-deficient matrix collapses different inputs to the same output, and that information loss can't be reversed — so no inverse exists.</p>"}
+  ]}
+ ]
+},
+{
+ id:"eigen", part:"Linear Algebra", title:"Eigenvalues & Eigenvectors", sub:"The natural axes of a transformation.",
+ body:[
+  {p:"Most vectors, when hit by a matrix, get knocked into a new direction. A few special ones don't — they only get stretched or shrunk, staying on their own line. Those are <em>eigenvectors</em>, and the stretch factor is the <em>eigenvalue</em>. They expose the natural axes of a transformation, and they're the engine behind PCA, PageRank, and stability analysis.", lead:true},
+  {h:"The defining equation", mk:"§1"},
+  {eqb:"A v = λ v"},
+  {p:"In words: applying <span class='eq'>A</span> to its eigenvector <span class='eq'>v</span> is the same as just scaling <span class='eq'>v</span> by the number <span class='eq'>λ</span>. To find eigenvalues, solve <span class='eq'>det(A − λI) = 0</span>; each one's eigenvectors come from solving <span class='eq'>(A − λI)v = 0</span>. A large <span class='eq'>|λ|</span> marks a direction the transformation amplifies; a small one, a direction it suppresses."},
+  {ex:{title:"Eigenvalues of A = [[2,1],[1,2]]", html:
+    "<div class='trace'>det(A − λI) = (2−λ)² − (1)(1) = 0\n            = λ² − 4λ + 3 = (λ−1)(λ−3) = 0\n  eigenvalues:  <span class='am'>λ = 3</span>  and  <span class='am'>λ = 1</span>\n\nfor λ=3:  (A−3I)v=0  ->  v = [ 1,  1 ]   <span class='mut'># the stretch direction</span>\nfor λ=1:  (A−1I)v=0  ->  v = [ 1, −1 ]   <span class='mut'># the quiet direction</span></div>"+
+    "<p>This matrix stretches everything along <span class='eq'>[1,1]</span> by 3× while leaving the <span class='eq'>[1,−1]</span> direction unchanged (1×). Those two perpendicular axes completely describe what the matrix does — every other vector is just a mix of them.</p>"
+  }},
+  {key:"For a <em>symmetric</em> matrix (like any covariance matrix), eigenvalues are always real and eigenvectors are mutually perpendicular. That fact is exactly what makes PCA work: the principal components are the orthogonal eigenvectors of the covariance matrix, ordered by eigenvalue (variance)."},
+  {code:
+`import numpy as np
+A = np.array([[2, 1],
+              [1, 2]])
+vals, vecs = np.linalg.eig(A)
+# vals -> [3., 1.]
+# vecs -> columns are the (unit-length) eigenvectors`, cap:"eigen.py — np.linalg.eig"},
+  {use:["PCA — principal directions are eigenvectors of the covariance matrix","Quantifying variance captured along each direction (the eigenvalues)","PageRank — the ranking is the top eigenvector of a link matrix","Stability of dynamical systems and Markov chains","Spectral clustering and graph analysis"]},
+  {pit:"Eigen-decomposition applies only to square matrices, and eigenvectors are defined only up to scale (NumPy returns unit-length ones, sometimes sign-flipped). For rectangular data matrices you need the SVD — the next chapter, and the more general tool."},
+  {check:[
+    {q:"In plain words, what is an eigenvector?",a:"<p>A direction a matrix only scales, never rotates. Applying the matrix returns the same direction multiplied by the eigenvalue — a natural axis of the transformation.</p>"},
+    {q:"Why are eigenvectors of the covariance matrix the principal components?",a:"<p>The covariance matrix encodes how features vary together; its eigenvectors point along directions of greatest variance, and the eigenvalues give the variance in each. PCA keeps the top ones — the directions where the data actually spreads.</p>"},
+    {q:"What's special about a symmetric matrix's eigenvalues?",a:"<p>They're guaranteed real, with orthogonal eigenvectors. Since covariance and Gram matrices are symmetric, this guarantees clean, perpendicular principal axes.</p>"}
+  ]}
+ ]
+},
+{
+ id:"svd", part:"Linear Algebra", title:"SVD & PCA", sub:"Find the directions that matter, drop the rest.",
+ body:[
+  {p:"The singular value decomposition is the most useful factorization in data science, because it works on <em>any</em> matrix — rectangular, rank-deficient, anything. It splits a matrix into a rotation, a set of scalings, and another rotation, and the scalings (singular values) tell you exactly how important each direction is. PCA is the headline application: keep the few directions carrying most of the variance and discard the rest.", lead:true},
+  {h:"What SVD says", mk:"§1"},
+  {eqb:"A = U Σ Vᵀ"},
+  {p:"Any matrix <span class='eq'>A</span> factors into <span class='eq'>U</span> and <span class='eq'>V</span> (orthonormal rotations) and <span class='eq'>Σ</span>, a diagonal matrix of <em>singular values</em> sorted largest to smallest. Each singular value measures how much the matrix stretches along that direction. Small ones are directions that barely matter — often just noise — so dropping them compresses the data while keeping almost all its structure."},
+  {h:"PCA, concretely", mk:"§2"},
+  {p:"PCA centers the data (subtract each feature's mean), then finds the orthogonal directions of greatest variance — the principal components — which are the top singular vectors (equivalently, eigenvectors of the covariance matrix). Project your data onto the first few and you've cut dimensionality while keeping the spread that carries information."},
+  {ex:{title:"Reading explained variance", html:
+    "<div class='trace'>singular values²  (variance per direction):\n   PC1: 48.0     <span class='gd'>====================</span>\n   PC2:  9.5     <span class='am'>====</span>\n   PC3:  1.8     <span class='mut'>=</span>\n   PC4:  0.7     <span class='mut'>.</span>\n\ntotal = 60.0\nPC1+PC2 capture (48+9.5)/60 = <span class='hl'>95.8%</span> of the variance</div>"+
+    "<p>Here two components hold ~96% of the information in a four-dimensional dataset. You'd keep PC1 and PC2, halving the dimensions while losing almost nothing — ideal for visualization, denoising, or speeding up a downstream model.</p>"
+  }},
+  {code:
+`import numpy as np
+X = X - X.mean(axis=0)              # center each feature first!
+U, S, Vt = np.linalg.svd(X, full_matrices=False)
 
-        // Toggle solution visibility for practice problems
-        function toggleSolution(id, btn) {
-            const el = document.getElementById(id);
-            if (el.classList.contains('show')) {
-                el.classList.remove('show');
-                btn.innerText = "Show Solution";
-            } else {
-                el.classList.add('show');
-                btn.innerText = "Hide Solution";
-            }
-        }
-    </script>
-</body>
-</html>
+explained = S**2 / np.sum(S**2)    # variance ratio per component
+X_2d = X @ Vt[:2].T                # project onto the top 2 components
+
+# in practice: PCA(n_components=2).fit_transform(X)  from sklearn`, cap:"pca.py — center, decompose, project"},
+  {key:"Always <em>center</em> the data before PCA (and usually <em>standardize</em> when features are on different scales), or a single large-magnitude feature will masquerade as the main direction of variance. PCA finds variance, and variance is meaningless until features share a common origin and scale."},
+  {use:["Dimensionality reduction for 2-D / 3-D visualization","Denoising by dropping small-singular-value directions","Compression and latent factors in recommender systems","Speeding up models by shrinking the feature count","Computing a stable pseudo-inverse for least squares"]},
+  {pit:"Principal components are linear combinations of original features, so they're less interpretable — “PC1” isn't “income.” PCA also assumes the signal lives in high-variance directions, which isn't always true. Choose the number of components from the explained-variance curve, not by guessing."},
+  {check:[
+    {q:"Why must you center (and often scale) data before PCA?",a:"<p>PCA captures directions of maximum variance. Without centering, the dominant direction just points to the data's mean; without scaling, a feature in large units dominates by its units alone, not its importance.</p>"},
+    {q:"What do the singular values tell you?",a:"<p>How much the matrix stretches along each direction — how much variance each component carries. Squared and normalized, they give the explained-variance ratio used to choose how many components to keep.</p>"},
+    {q:"How does SVD relate to the eigen-decomposition?",a:"<p>SVD generalizes it to any (even rectangular) matrix. For a symmetric matrix the two coincide; in PCA the singular vectors of the centered data are exactly the eigenvectors of its covariance matrix.</p>"}
+  ]}
+ ]
+},
+{
+ id:"leastsquares", part:"Linear Algebra", title:"Least Squares & Projections", sub:"Linear regression, seen as geometry.",
+ body:[
+  {p:"Linear regression is where all this linear algebra pays off. Fitting a line to data is, geometrically, <em>projecting</em> your target onto the space your features can reach — landing on the closest possible point and accepting the leftover as error. Seeing regression this way explains why the formula looks the way it does and when it quietly breaks.", lead:true},
+  {h:"The projection picture", mk:"§1"},
+  {p:"You want <span class='eq'>Xw ≈ y</span>, but <span class='eq'>y</span> rarely lies exactly in the span of <span class='eq'>X</span>'s columns. So you find the <span class='eq'>w</span> that lands <span class='eq'>Xw</span> as close to <span class='eq'>y</span> as possible — the projection of <span class='eq'>y</span> onto the column space. The defining property: the residual <span class='eq'>(y − Xw)</span> is perpendicular to every feature column. Setting those dot products to zero gives the <b>normal equations</b>."},
+  {eqb:"ŵ = (XᵀX)⁻¹ Xᵀ y"},
+  {p:"Minimizing the sum of <em>squared</em> errors is what makes this clean — squared error has a single smooth minimum, and its gradient set to zero yields exactly the equation above. That's why “least squares,” not “least absolute error,” is the default."},
+  {ex:{title:"Why squared error, and what it costs", html:
+    "<div class='trace'>residual r = y − Xŵ   is orthogonal to every column of X:\n   Xᵀ r = 0   ->   Xᵀ(y − Xw) = 0   ->   XᵀX w = Xᵀy\n\nsquared loss penalizes a residual of 4 as <span class='ro'>16</span>,\n   vs a residual of 2 as just 4\n   -> one outlier can dominate the fit</div>"+
+    "<p>The orthogonality condition <em>is</em> the normal equations — they fall straight out of “the error points nowhere the features can follow.” But notice the cost: squaring means a single far-off point pulls the line hard toward itself. That sensitivity to outliers is the price of a closed-form solution.</p>"
+  }},
+  {code:
+`import numpy as np
+# solve least squares (don't invert XtX by hand -- lstsq is stabler)
+w, residuals, rank, sv = np.linalg.lstsq(X, y, rcond=None)
+
+# ridge regression adds a penalty to stabilize XtX:
+#   w = inv(X.T @ X + lam*np.eye(n)) @ X.T @ y`, cap:"leastsquares.py — use lstsq, not a manual inverse"},
+  {key:"OLS needs <span class='eq'>XᵀX</span> invertible — the features must be full-rank. Perfect or near-perfect multicollinearity makes it singular and the solution blows up. <b>Ridge regression</b> adds <span class='eq'>λI</span> to <span class='eq'>XᵀX</span>, guaranteeing invertibility and shrinking coefficients — the linear-algebra reason regularization stabilizes a fit."},
+  {use:["Ordinary least squares — the workhorse linear model","Understanding why correlated features destabilize coefficients","Ridge / Tikhonov regularization as a conditioning fix","The pseudo-inverse for over- or under-determined systems","Polynomial and basis-expansion regression (still linear in w)"]},
+  {pit:"Don't compute <span class='eq'>(XᵀX)⁻¹</span> explicitly — it's numerically fragile; use <code>lstsq</code> or a decomposition. And squared loss makes OLS sensitive to outliers, so inspect residuals; if a few points dominate, consider robust losses or removing leverage points."},
+  {check:[
+    {q:"What does linear regression do, geometrically?",a:"<p>It projects the target <span class='eq'>y</span> onto the span of the feature columns, choosing the point in that space closest to <span class='eq'>y</span>. The leftover residual is orthogonal to every feature.</p>"},
+    {q:"Why squared error rather than absolute error?",a:"<p>Squared error is smooth and convex with a unique minimum, giving a clean closed-form solution (the normal equations). Absolute error has no tidy formula and needs iterative solving — though it's more robust to outliers.</p>"},
+    {q:"When does OLS break, and how does ridge help?",a:"<p>It breaks when <span class='eq'>XᵀX</span> is singular — from multicollinearity or more features than samples. Ridge adds <span class='eq'>λI</span>, making it invertible again and shrinking coefficients toward zero for stability.</p>"}
+  ]}
+ ]
+},
+{
+ id:"derivatives", part:"Calculus", title:"Derivatives & The Chain Rule", sub:"How a tiny nudge to the input changes the output.",
+ body:[
+  {p:"A derivative answers one question: if I nudge the input a little, how much does the output move? That's it — it's a <em>sensitivity</em>. In machine learning the input being nudged is a parameter and the output is the loss, so the derivative tells you exactly how to tweak each weight to make the model less wrong. Training is nothing but following derivatives downhill.", lead:true},
+  {h:"The derivative as slope", mk:"§1"},
+  {p:"Formally, the derivative is the slope of the function at a point — the limit of rise-over-run as the run shrinks to zero. A positive slope means increasing the input increases the output; a negative slope means it decreases it; a slope of zero means you're at a flat spot (a minimum, maximum, or saddle)."},
+  {eqb:"f′(x) = limₕ→₀ [ f(x+h) − f(x) ] / h"},
+  {p:"You rarely compute that limit by hand. You memorize a handful of rules — power rule, product rule, and above all the chain rule — and combine them. The one rule that powers all of deep learning is the chain rule."},
+  {h:"The chain rule is backprop", mk:"§2"},
+  {p:"When functions are nested — <span class='eq'>f(g(x))</span> — the chain rule says the overall sensitivity is the product of the local sensitivities: <span class='eq'>(f∘g)′ = f′(g(x)) · g′(x)</span>. A neural network is just deeply nested functions (layer after layer), so the gradient of the loss with respect to an early weight is a <em>product</em> of every local derivative along the path back to it. Backpropagation is the chain rule applied layer by layer."},
+  {key:"Backpropagation is not a new idea — it <em>is</em> the chain rule, organized so each layer reuses the derivative computed by the layer after it. Understand the chain rule and you understand the engine of every modern model."},
+  {h:"Worked example — chain rule in action", mk:"§3"},
+  {ex:{title:"Differentiate f(x) = (3x² + 1)³", html:
+    "<div class='trace'>let u = 3x² + 1     so f = u³\nouter: df/du = 3u²\ninner: du/dx = 6x\nchain: df/dx = 3u² · 6x = <span class='hl'>18x (3x² + 1)²</span>\n\nat x = 1:  3x²+1 = 4\n   df/dx = 18(1)(4²) = 18 · 16 = <span class='gd'>288</span></div>"+
+    "<p>Notice the structure: peel the outer function, multiply by the derivative of what's inside, repeat. A 50-layer network just does this 50 times, each layer handing its derivative to the one before it. The famous sigmoid has an especially tidy derivative — <span class='eq'>σ′(x) = σ(x)(1 − σ(x))</span> — which is why it appears in so many textbook backprop derivations.</p>"
+  }},
+  {code:
+`import numpy as np
+
+def f(x):  return (3*x**2 + 1)**3
+
+# numerical derivative (finite difference) — a sanity check on the math
+def numeric_deriv(f, x, h=1e-6):
+    return (f(x + h) - f(x - h)) / (2*h)
+
+numeric_deriv(f, 1.0)        # ~288.0, matching 18x(3x^2+1)^2
+
+# in practice, autograd does this exactly and automatically:
+#   loss.backward()  in PyTorch walks the chain rule for you`, cap:"derivatives.py — finite differences vs. autograd"},
+  {use:["Backpropagation — the chain rule run backward through layers","Computing how each weight affects the loss (the gradient)","Sensitivity analysis: which input most influences a prediction","Newton's method and other slope-based optimizers","Understanding activation functions through their derivatives"]},
+  {pit:"Chained derivatives <em>multiply</em>, so many small factors (each &lt; 1) drive the product toward zero — that's the vanishing-gradient problem that makes deep networks hard to train, and why ReLU (derivative 1 for positive inputs) largely replaced sigmoid in hidden layers. Also: some functions have kinks (ReLU at 0) where the derivative isn't defined; frameworks just pick a value and move on."},
+  {check:[
+    {q:"In one sentence, what does a derivative tell you in ML?",a:"<p>How much the loss changes if you nudge a parameter a little — its sensitivity — which is exactly the information you need to know which way, and how hard, to adjust that parameter.</p>"},
+    {q:"How is backpropagation related to the chain rule?",a:"<p>It <em>is</em> the chain rule. A network is nested functions, so the gradient w.r.t. an early weight is the product of local derivatives along the path back to it. Backprop computes that product efficiently, reusing each layer's result.</p>"},
+    {q:"Why can deep networks suffer from vanishing gradients?",a:"<p>Because the chain rule multiplies many local derivatives. If each is small (as sigmoid's derivative often is, peaking at just 0.25), their product shrinks exponentially with depth, so early layers receive almost no gradient signal and barely learn.</p>"}
+  ]}
+ ]
+},
+{
+ id:"gradients", part:"Calculus", title:"Gradients & Partial Derivatives", sub:"The derivative, generalized to many dimensions.",
+ body:[
+  {p:"Real models don't have one parameter — they have thousands or billions. When a function depends on many variables, the derivative becomes a <em>vector</em> of partial derivatives called the gradient. Each component says how the output responds to one input while the others are held still, and assembled together they point in the single most important direction: straight uphill.", lead:true},
+  {h:"Partial derivatives", mk:"§1"},
+  {p:"A partial derivative <span class='eq'>∂f/∂x</span> treats every variable except <span class='eq'>x</span> as a constant and differentiates as usual. For <span class='eq'>f(x, y) = x² + y²</span>, the partial with respect to <span class='eq'>x</span> is <span class='eq'>2x</span> (the <span class='eq'>y²</span> term is constant, so it vanishes), and with respect to <span class='eq'>y</span> it's <span class='eq'>2y</span>. Stack them and you have the gradient."},
+  {eqb:"∇f = [ ∂f/∂x₁,  ∂f/∂x₂,  …,  ∂f/∂xₙ ]"},
+  {p:"The gradient is a vector that lives in the same space as your parameters. Two facts make it the star of optimization: it points in the direction of <em>steepest ascent</em>, and its negative points in the direction of steepest <em>descent</em> — the way to decrease the loss fastest."},
+  {key:"The gradient points uphill; to minimize a loss we step in the <em>opposite</em> direction, <span class='eq'>−∇f</span>. This single vector — the loss gradient with respect to all parameters — is the one object every training loop computes and follows."},
+  {h:"Worked example — gradient of a bowl", mk:"§2"},
+  {ex:{title:"∇f for f(x, y) = x² + y² at the point (1, 2)", html:
+    "<div class='trace'>∂f/∂x = 2x        ∂f/∂y = 2y\n∇f(x, y) = [ 2x, 2y ]\n\nat (1, 2):  ∇f = [ 2(1), 2(2) ] = <span class='hl'>[ 2, 4 ]</span>\n\nmeaning: steepest uphill from (1,2) is toward [2,4];\nto go downhill, step toward <span class='gd'>[−2, −4]</span></div>"+
+    "<p>This function is a perfect bowl with its minimum at the origin. From the point <span class='eq'>(1, 2)</span> the gradient <span class='eq'>[2, 4]</span> points away from the center (uphill), so descent moves us back toward <span class='eq'>(0, 0)</span> — exactly where we want a minimizer to go. Every loss surface is a higher-dimensional version of this picture.</p>"
+  }},
+  {code:
+`import numpy as np
+
+def f(p):  return p[0]**2 + p[1]**2          # a 2-D bowl
+
+def gradient(f, p, h=1e-6):                   # numerical gradient
+    g = np.zeros_like(p, dtype=float)
+    for i in range(len(p)):
+        step = np.zeros_like(p, dtype=float); step[i] = h
+        g[i] = (f(p + step) - f(p - step)) / (2*h)
+    return g
+
+gradient(f, np.array([1.0, 2.0]))            # [2., 4.]`, cap:"gradients.py — the gradient as a vector of partials"},
+  {use:["The core quantity every optimizer follows (downhill = −∇)","Backprop delivers the loss gradient for all weights at once","Saliency / attribution maps: gradient of output w.r.t. the input","Jacobians and Hessians (gradients of vector- and gradient-valued functions)","Physics-informed and constrained optimization"]},
+  {pit:"The gradient gives a <em>direction</em>, not a destination — it tells you which way is downhill right here, not where the minimum is or how far. Poorly scaled features make the bowl into a stretched valley, so the gradient points across the valley rather than down it, and progress crawls. Standardizing features fixes this."},
+  {check:[
+    {q:"What is the difference between a partial derivative and a gradient?",a:"<p>A partial derivative is a single number — sensitivity to one variable with the rest held fixed. The gradient bundles all the partials into one vector, describing the function's full local behavior across every dimension at once.</p>"},
+    {q:"Which direction does the gradient point, and which way do we move to minimize?",a:"<p>The gradient points in the direction of steepest <em>ascent</em>. To minimize a loss we move in the opposite direction, <span class='eq'>−∇f</span> — the path of steepest descent.</p>"},
+    {q:"Why does feature scaling help gradient-based optimization?",a:"<p>Unscaled features stretch the loss surface into a long narrow valley. The gradient then points mostly across the valley rather than along it, so descent zig-zags slowly. Standardizing features rounds the bowl, letting the gradient point closer to the true downhill direction.</p>"}
+  ]}
+ ]
+},
+{
+ id:"graddescent", part:"Calculus", title:"Gradient Descent", sub:"Following the slope downhill, step by step.",
+ body:[
+  {p:"Gradient descent is the algorithm that actually trains the model. You can't usually solve for the best parameters in one shot, so instead you start somewhere, compute which way is downhill (the negative gradient), take a small step, and repeat until the loss stops dropping. Almost every model you'll ever train — from logistic regression to a giant transformer — is fit by some flavor of this loop.", lead:true},
+  {h:"The update rule", mk:"§1"},
+  {p:"At each step you move every parameter a little way opposite its gradient. How far is set by the <em>learning rate</em> <span class='eq'>η</span>, a small positive number."},
+  {eqb:"θ ← θ − η · ∇L(θ)"},
+  {p:"That's the whole algorithm in one line. The gradient supplies the <em>direction</em>; the learning rate supplies the <em>step size</em>. Get the direction from calculus, and tune the step size by experiment."},
+  {h:"Worked example — descending f(x) = x²", mk:"§2"},
+  {ex:{title:"Start at x = 4, learning rate η = 0.1", html:
+    "<div class='trace'>f(x) = x²    f′(x) = 2x\n\nstep 0:  x = 4.000   grad = 8.00   x ← 4 − 0.1·8.00 = <span class='hl'>3.200</span>\nstep 1:  x = 3.200   grad = 6.40   x ← 3.2 − 0.64   = 2.560\nstep 2:  x = 2.560   grad = 5.12   x ← 2.56 − 0.512 = 2.048\nstep 3:  x = 2.048   grad = 4.10   x ← ...           = 1.638\n   ...\nstep ∞:  x → <span class='gd'>0   (the minimum)</span></div>"+
+    "<p>Each step shrinks <span class='eq'>x</span> by 20% (because the gradient itself shrinks as we approach the bottom), so we glide into the minimum, taking smaller steps as the slope flattens. That self-slowing behaviour is what makes gradient descent converge smoothly on a well-behaved bowl.</p>"
+  }},
+  {code:
+`import numpy as np
+
+def grad_descent(grad, x0, lr=0.1, steps=50):
+    x = x0
+    for _ in range(steps):
+        x = x - lr * grad(x)      # the one update rule, repeated
+    return x
+
+grad_descent(grad=lambda x: 2*x, x0=4.0)     # -> ~0.0
+
+# real training swaps in: minibatch gradients (SGD), momentum,
+# and adaptive rates (Adam) — but the skeleton is identical`, cap:"grad_descent.py — the loop behind all training"},
+  {key:"The learning rate is the single most consequential hyperparameter. Too large and you overshoot the minimum and diverge (the loss explodes); too small and training crawls or stalls. Modern optimizers like Adam adapt the effective rate per parameter, but you still pick the base rate."},
+  {use:["Training neural networks via stochastic gradient descent (SGD)","Fitting logistic and linear regression when there's no closed form","Minibatch updates: estimate the gradient from a sample for speed","Momentum and Adam: smarter step rules built on the same idea","Any differentiable objective you want to minimize"]},
+  {pit:"Watch the learning rate: a loss that shoots up or oscillates wildly means it's too high; a loss that barely moves means it's too low. Gradient descent also only finds a <em>local</em> minimum — fine for convex losses, but neural-network surfaces have many, so initialization and randomness matter. Always scale features first, or the descent zig-zags."},
+  {check:[
+    {q:"Write the gradient descent update rule and name each part.",a:"<p><span class='eq'>θ ← θ − η ∇L(θ)</span>. Here <span class='eq'>∇L(θ)</span> is the gradient (the uphill direction), the minus sign turns it downhill, and <span class='eq'>η</span> (the learning rate) sets how big a step to take.</p>"},
+    {q:"What happens if the learning rate is too high? Too low?",a:"<p>Too high: steps overshoot the minimum, the loss oscillates or diverges to infinity. Too low: each step barely moves, so training is painfully slow and may stall in a flat region before reaching a good solution.</p>"},
+    {q:"What does the “stochastic” in SGD mean, and why use it?",a:"<p>Instead of the exact gradient over all data, you use a noisy estimate from a small random minibatch. It's far cheaper per step, the noise can help escape shallow traps, and over many steps it still descends — letting you train on huge datasets.</p>"}
+  ]}
+ ]
+},
+{
+ id:"convexity", part:"Calculus", title:"Convexity & Optimization Landscapes", sub:"When the minimum you find is the only one.",
+ body:[
+  {p:"After you run gradient descent and it settles somewhere, a crucial question remains: is that the best answer, or just <em>a</em> decent one? The answer depends on the <em>shape</em> of the loss surface. If the surface is convex — a single smooth bowl — any minimum you reach is the global minimum, guaranteed. If it isn't, you might be stuck in one valley while a deeper one lies elsewhere. Knowing which world you're in changes how much you trust the result.", lead:true},
+  {h:"What convex means", mk:"§1"},
+  {p:"A function is convex if the straight line between any two points on its graph never dips below the graph itself — it's bowl-shaped, with no separate dips or bumps. Equivalently, for a smooth function, the second derivative is non-negative everywhere (it curves upward)."},
+  {eqb:"f( λa + (1−λ)b ) ≤ λ f(a) + (1−λ) f(b),   0 ≤ λ ≤ 1"},
+  {p:"The consequence is enormous for optimization: a convex function has <em>no local minima other than the global one</em>. So gradient descent, which only ever finds a local minimum, automatically finds the best possible answer. There's nowhere worse to get trapped."},
+  {h:"Worked example — convex or not?", mk:"§2"},
+  {ex:{title:"Test x² versus x³ by the second derivative", html:
+    "<div class='trace'>f(x) = x²    f′ = 2x    f″ = 2   ≥ 0 everywhere  <span class='gd'>convex ✓</span>\ng(x) = x³    g′ = 3x²   g″ = 6x  <span class='am'>sign flips at 0</span>  not convex\n\nf is a clean bowl: one minimum, at x = 0.\ng bends up then down: no single global minimum.</div>"+
+    "<p>The mean-squared-error loss of linear regression is convex in its weights — a bowl — which is why it has a clean closed-form solution and gradient descent can't go wrong. A deep network's loss is decidedly non-convex, full of valleys and saddle points, yet SGD still finds solutions that generalize well. Understanding the difference tells you when to trust a single training run.</p>"
+  }},
+  {code:
+`import numpy as np
+
+def is_convex_1d(f, lo, hi, n=200, h=1e-4):
+    xs = np.linspace(lo, hi, n)
+    second = (f(xs+h) - 2*f(xs) + f(xs-h)) / h**2   # f''(x)
+    return np.all(second >= -1e-6)                  # >= 0 everywhere?
+
+is_convex_1d(lambda x: x**2, -5, 5)    # True
+is_convex_1d(lambda x: x**3, -5, 5)    # False`, cap:"convexity.py — a numerical convexity sniff test"},
+  {key:"Convex problem ⇒ any local minimum is the global minimum. That's why linear regression, logistic regression, SVMs, and Lasso/Ridge come with optimization guarantees, while deep learning — non-convex — does not, and instead relies on good initialization, lots of data, and the empirical kindness of high-dimensional loss surfaces."},
+  {use:["Recognizing which models have a guaranteed best fit (the convex ones)","Justifying closed-form or reliable gradient solutions","Regularizers (L1/L2) that keep an objective convex and well-behaved","Understanding why deep nets need careful initialization and tuning","Constrained optimization, where convexity makes problems tractable"]},
+  {pit:"Don't assume a non-convex loss has one right answer — different runs of the same network can land in different minima with different behavior. Conversely, adding non-linearities or certain penalties can break convexity you were relying on. Saddle points (flat in some directions, not a minimum) also stall gradient descent in high dimensions."},
+  {check:[
+    {q:"Why is convexity such a desirable property for a loss function?",a:"<p>Because a convex loss has a single global minimum and no other local minima. Gradient descent, which only finds local minima, is therefore guaranteed to find the best possible parameters — there's nowhere worse to get stuck.</p>"},
+    {q:"Name two ML models with convex losses and one without.",a:"<p>Convex: linear regression (MSE) and logistic regression (log loss), also SVMs and Lasso/Ridge. Non-convex: essentially any neural network with hidden layers, whose loss surface has many local minima and saddle points.</p>"},
+    {q:"If deep learning is non-convex, why does it work at all?",a:"<p>In very high dimensions, most critical points are saddles rather than bad local minima, and the many minima that exist tend to give similar, good performance. Combined with smart initialization, SGD noise, and large datasets, gradient descent reliably finds solutions that generalize — even without convexity's guarantee.</p>"}
+  ]}
+ ]
+},
+{
+ id:"probability", part:"Probability & Statistics", title:"Probability Foundations", sub:"Reasoning carefully about uncertainty.",
+ body:[
+  {p:"Machine learning is applied probability. A classifier doesn't declare “this is a cat” — it outputs <span class='eq'>P(cat | pixels) = 0.92</span>. A language model picks the next word from a probability distribution. To reason about models you need fluency in the basics: what a probability is, how to combine events, and above all what <em>conditional</em> probability means.", lead:true},
+  {h:"Events and their probabilities", mk:"§1"},
+  {p:"A probability is a number from 0 to 1 measuring how likely an event is. The complement rule says <span class='eq'>P(not A) = 1 − P(A)</span>. For combining events, the key distinction is whether they can happen together. For the union of two events, <span class='eq'>P(A or B) = P(A) + P(B) − P(A and B)</span> — you subtract the overlap so it isn't counted twice."},
+  {h:"Conditional probability and independence", mk:"§2"},
+  {p:"Conditional probability asks: given that <span class='eq'>B</span> happened, how likely is <span class='eq'>A</span>? It narrows the world to outcomes where <span class='eq'>B</span> is true."},
+  {eqb:"P(A | B) = P(A and B) / P(B)"},
+  {p:"Two events are <em>independent</em> when one tells you nothing about the other, which means <span class='eq'>P(A and B) = P(A)·P(B)</span> and <span class='eq'>P(A | B) = P(A)</span>. Independence is a powerful simplifying assumption — it's exactly what makes Naive Bayes “naive” — but assuming it when it's false is a common modeling error."},
+  {key:"Conditional probability is the backbone of supervised learning: a model's job is to estimate <span class='eq'>P(label | features)</span>. Everything else — loss functions, calibration, Bayes' rule — is built on understanding what that conditional means."},
+  {h:"Worked example — two dice", mk:"§3"},
+  {ex:{title:"P(sum = 7) when rolling two fair dice", html:
+    "<div class='trace'>total outcomes: 6 × 6 = 36, all equally likely\nways to sum to 7:\n   (1,6)(2,5)(3,4)(4,3)(5,2)(6,1)  ->  <span class='hl'>6 outcomes</span>\n\nP(sum = 7) = 6 / 36 = <span class='gd'>1/6 ≈ 0.167</span>\n\ncompare P(sum = 2) = 1/36 — only (1,1)</div>"+
+    "<p>Counting favorable outcomes over total outcomes is the foundation of discrete probability. Seven is the most likely sum precisely because it has the most ways to occur — the same combinatorial thinking underlies why some events dominate a distribution.</p>"
+  }},
+  {code:
+`import numpy as np
+rng = np.random.default_rng(0)
+
+rolls = rng.integers(1, 7, size=(100_000, 2))   # 100k pairs of dice
+sums = rolls.sum(axis=1)
+estimate = np.mean(sums == 7)                     # ~0.167
+
+# simulation confirms the theory — the law of large numbers at work`, cap:"probability.py — estimating P(sum=7) by simulation"},
+  {use:["Classifier outputs as P(class | features)","Naive Bayes, which assumes feature independence given the class","Language models sampling from P(next token | context)","Dropout and data augmentation, defined probabilistically","Reasoning about rare events and class imbalance"]},
+  {pit:"The cardinal error is swapping a conditional for its reverse: <span class='eq'>P(A | B)</span> is not <span class='eq'>P(B | A)</span>. “Probability of a positive test given disease” differs wildly from “probability of disease given a positive test” — the gap between them is exactly what Bayes' theorem (next chapter) resolves. Also beware assuming independence between features that are actually correlated."},
+  {check:[
+    {q:"What does P(A | B) mean, and how is it computed?",a:"<p>The probability of A given that B has occurred — it restricts attention to the world where B is true. Compute it as <span class='eq'>P(A and B) / P(B)</span>: the share of B's outcomes in which A also happens.</p>"},
+    {q:"What does it mean for two events to be independent?",a:"<p>Knowing one happened tells you nothing about the other, so <span class='eq'>P(A and B) = P(A)P(B)</span> and <span class='eq'>P(A | B) = P(A)</span>. Naive Bayes assumes features are independent given the class to keep the math tractable.</p>"},
+    {q:"Why is confusing P(A|B) with P(B|A) dangerous?",a:"<p>They can differ enormously. A test that's 99% accurate given disease can still mean most positives are healthy people if the disease is rare. Treating the two as equal ignores the base rate — the trap Bayes' theorem exists to fix.</p>"}
+  ]}
+ ]
+},
+{
+ id:"bayes", part:"Probability & Statistics", title:"Bayes' Theorem", sub:"Updating beliefs when evidence arrives.",
+ body:[
+  {p:"Bayes' theorem is how you flip a conditional probability around — turning “probability of the evidence given a hypothesis” into “probability of the hypothesis given the evidence.” It's the mathematics of learning from data: you start with a belief, observe something, and update. It also produces one of the most counterintuitive results in all of statistics, which interviewers love to test.", lead:true},
+  {h:"The formula and its parts", mk:"§1"},
+  {eqb:"P(H | E) = [ P(E | H) · P(H) ] / P(E)"},
+  {p:"Read it as: the <em>posterior</em> (belief after evidence) equals the <em>likelihood</em> (how well the hypothesis explains the evidence) times the <em>prior</em> (belief before evidence), divided by the <em>total</em> probability of the evidence. In short, posterior is proportional to likelihood times prior — evidence reshapes belief, but the prior still anchors it."},
+  {key:"The prior is not optional. When a condition is rare (a low prior), even strong evidence may leave it unlikely. Ignoring the base rate — the “base-rate fallacy” — is the single most common probability mistake, in interviews and in life."},
+  {h:"Worked example — the rare-disease test", mk:"§2"},
+  {ex:{title:"1% prevalence, 99% sensitivity, 5% false-positive rate", html:
+    "<div class='trace'>prior:  P(disease) = 0.01,  P(healthy) = 0.99\nP(+ | disease) = 0.99      P(+ | healthy) = 0.05\n\ntotal P(+) = 0.01·0.99 + 0.99·0.05\n           = 0.0099 + 0.0495 = <span class='am'>0.0594</span>\n\nP(disease | +) = 0.0099 / 0.0594 ≈ <span class='gd'>0.167  (16.7%)</span></div>"+
+    "<p>A test that's 99% sensitive comes back positive — yet there's only a <b>16.7%</b> chance you're actually sick. Why? The disease is so rare that the few true positives are swamped by false positives drawn from the huge healthy population. The base rate dominates. This is why doctors retest, and why rare-event classifiers need careful evaluation.</p>"
+  }},
+  {code:
+`def posterior(prior, sensitivity, false_pos):
+    p_e = prior*sensitivity + (1-prior)*false_pos   # total P(evidence)
+    return prior*sensitivity / p_e                  # P(hypothesis | evidence)
+
+posterior(prior=0.01, sensitivity=0.99, false_pos=0.05)   # ~0.167
+
+# the same machinery powers Naive Bayes:
+#   P(class | words) ∝ P(class) · ∏ P(word | class)`, cap:"bayes.py — posterior from prior, likelihood, evidence"},
+  {use:["Naive Bayes classifiers (spam filtering, text categorization)","Medical diagnosis and any rare-event screening","Bayesian A/B testing and parameter estimation","Updating model beliefs as new data streams in","Reasoning about precision when classes are imbalanced"]},
+  {pit:"Neglecting the prior is the headline trap, but there's a subtler one: Naive Bayes assumes features are conditionally independent given the class, which is rarely exactly true — it works anyway because it only needs the <em>ranking</em> of classes to be right, not the exact probabilities. Don't trust its raw probability outputs as calibrated."},
+  {check:[
+    {q:"State Bayes' theorem and name the four pieces.",a:"<p><span class='eq'>P(H|E) = P(E|H)P(H) / P(E)</span>: posterior <span class='eq'>P(H|E)</span>, likelihood <span class='eq'>P(E|H)</span>, prior <span class='eq'>P(H)</span>, and evidence <span class='eq'>P(E)</span> (the normalizer). Posterior ∝ likelihood × prior.</p>"},
+    {q:"Why can a 99%-accurate test still mostly produce false positives?",a:"<p>Because of the base rate. If only 1% of people have the condition, the 99% healthy majority generates many false positives — enough to outnumber the true positives. Accuracy on the sick says nothing about the makeup of the positive results without the prior.</p>"},
+    {q:"What makes Naive Bayes “naive,” and why does it still work?",a:"<p>It assumes all features are independent given the class, which is usually false. It still works because it only needs to rank classes correctly, not estimate exact probabilities — the errors from the bad independence assumption often cancel out in the ranking.</p>"}
+  ]}
+ ]
+},
+{
+ id:"distributions", part:"Probability & Statistics", title:"Random Variables & Distributions", sub:"The shapes uncertainty comes in.",
+ body:[
+  {p:"A random variable turns outcomes into numbers; a distribution describes how probability is spread across those numbers. Knowing the standard distributions is really knowing a catalog of <em>modeling assumptions</em> — when you assume your data or noise follows a particular distribution, you're choosing the shape of everything downstream. A few distributions cover the vast majority of ML.", lead:true},
+  {h:"Discrete vs. continuous", mk:"§1"},
+  {p:"Discrete variables (a die, a class label) take separate values, and a probability mass function gives the probability of each. Continuous variables (a height, a measurement) take any value in a range, described by a probability density function — where, importantly, the probability of any <em>exact</em> value is zero; only intervals have probability. Both have a cumulative distribution function giving <span class='eq'>P(X ≤ x)</span>."},
+  {h:"The distributions worth knowing", mk:"§2"},
+  {cx:{head:["Distribution","Models","Shows up in ML as"], rows:[
+    ["Normal (Gaussian)","Measurement with symmetric noise","Error terms, weight init, the CLT's limit"],
+    ["Bernoulli","A single yes/no trial","Binary labels, a coin, dropout masks"],
+    ["Binomial","Count of successes in n trials","Conversions, click counts"],
+    ["Categorical","One of K classes","Softmax outputs, multiclass labels"],
+    ["Poisson","Count of rare events in an interval","Arrivals, rare-event counts"],
+    ["Uniform","All values equally likely","Random init, baselines, sampling"],
+    ["Exponential","Time until an event","Waiting times, survival models"]
+  ]}},
+  {p:"The Gaussian deserves special attention: it's defined entirely by its mean and standard deviation, and it follows the <em>empirical rule</em> — about 68% of its mass lies within one standard deviation of the mean, 95% within two, and 99.7% within three."},
+  {ex:{title:"Heights ~ Normal(μ = 170 cm, σ = 10 cm)", html:
+    "<div class='trace'>within 1σ:  160–180 cm  -> ≈ <span class='hl'>68%</span> of people\nwithin 2σ:  150–190 cm  -> ≈ <span class='am'>95%</span>\nwithin 3σ:  140–200 cm  -> ≈ <span class='gd'>99.7%</span>\n\nso a height above 190 cm (2σ+) is in the top ~2.5%</div>"+
+    "<p>The 68–95–99.7 rule lets you sanity-check data and spot outliers in your head. If a model's residuals are supposed to be Gaussian but 10% of them fall beyond 3σ, your normality assumption is wrong — the data is heavier-tailed than you modeled.</p>"
+  }},
+  {code:
+`import numpy as np
+rng = np.random.default_rng(0)
+
+heights = rng.normal(loc=170, scale=10, size=100_000)
+within_1sd = np.mean(np.abs(heights - 170) <= 10)   # ~0.68
+
+# scipy gives exact pdf/cdf if you need them:
+#   from scipy.stats import norm
+#   norm.cdf(190, 170, 10) - norm.cdf(150, 170, 10)  # ~0.954`, cap:"distributions.py — sampling and the empirical rule"},
+  {use:["Assuming Gaussian noise (justifies MSE loss and many tests)","Bernoulli/Binomial for binary outcomes and conversion rates","Categorical via softmax for multiclass classification","Gaussian weight initialization in neural networks","Poisson for count data; Exponential for waiting times"]},
+  {pit:"Real data is often skewed or heavy-tailed, so blindly assuming normality misleads — incomes, response times, and word frequencies are famously non-Gaussian. And remember a density (PDF) value is not a probability: it can exceed 1, and the probability of any exact continuous value is 0. Only areas under the curve are probabilities."},
+  {check:[
+    {q:"What's the difference between a PMF and a PDF?",a:"<p>A probability mass function gives the actual probability of each value of a <em>discrete</em> variable. A probability density function describes a <em>continuous</em> variable, where only the area over an interval is a probability — the density at a point isn't a probability and can exceed 1.</p>"},
+    {q:"State the empirical (68–95–99.7) rule.",a:"<p>For a normal distribution, roughly 68% of values fall within ±1 standard deviation of the mean, 95% within ±2, and 99.7% within ±3. It's a fast mental tool for spotting outliers and checking normality.</p>"},
+    {q:"Why might assuming a Gaussian be a mistake?",a:"<p>Much real-world data is skewed or heavy-tailed (incomes, latencies, counts). A Gaussian assumption underestimates extreme events and distorts any test or loss built on it. Always check the data's actual shape before assuming normality.</p>"}
+  ]}
+ ]
+},
+{
+ id:"expectation", part:"Probability & Statistics", title:"Expectation & Variance", sub:"The center and the spread.",
+ body:[
+  {p:"Two numbers summarize most of what you care about in a distribution: the expectation (its center of mass) and the variance (how spread out it is). They're the vocabulary behind averages, the bias-variance tradeoff, feature standardization, and the behavior of estimators. Get comfortable computing them by hand — interviewers ask.", lead:true},
+  {h:"Expectation", mk:"§1"},
+  {p:"The expectation <span class='eq'>E[X]</span> is the long-run average: each value weighted by its probability, summed up. Its most useful property is <em>linearity</em> — <span class='eq'>E[X + Y] = E[X] + E[Y]</span> always, and <span class='eq'>E[aX + b] = a·E[X] + b</span> — which holds even when the variables are dependent, making it a surprisingly powerful shortcut."},
+  {eqb:"E[X] = Σ x · P(x)        Var(X) = E[(X − μ)²] = E[X²] − (E[X])²"},
+  {h:"Variance and standard deviation", mk:"§2"},
+  {p:"Variance is the expected squared distance from the mean — large when values scatter widely, zero when they're all identical. Because it's in squared units, you usually report its square root, the <em>standard deviation</em>, which lives in the same units as the data."},
+  {ex:{title:"A fair six-sided die", html:
+    "<div class='trace'>E[X]  = (1+2+3+4+5+6)/6 = 21/6 = <span class='hl'>3.5</span>\nE[X²] = (1+4+9+16+25+36)/6 = 91/6 ≈ 15.167\n\nVar(X) = E[X²] − (E[X])²\n       = 15.167 − 3.5²\n       = 15.167 − 12.25 = <span class='gd'>2.917  (= 35/12)</span>\nSD = √2.917 ≈ 1.708</div>"+
+    "<p>The mean 3.5 is the balance point of the distribution (even though you can't roll it). The variance of ~2.92 captures how far rolls typically stray from that center. The identity <span class='eq'>Var = E[X²] − (E[X])²</span> is the fast way to compute variance and is worth memorizing.</p>"
+  }},
+  {code:
+`import numpy as np
+faces = np.array([1,2,3,4,5,6])
+
+mean = faces.mean()                 # 3.5
+var  = (faces**2).mean() - mean**2  # 2.917  (population variance)
+
+# careful: np.var defaults to population (ddof=0).
+# for a SAMPLE estimate divide by n-1:
+sample_var = np.var(faces, ddof=1)  # divides by n-1`, cap:"expectation.py — mean, variance, and the ddof gotcha"},
+  {key:"Variance is half of the bias-variance tradeoff — the central tension in modeling. A model with high variance memorizes noise (overfits); one with high bias is too rigid (underfits). Almost every regularization technique is a deliberate trade of a little bias for a large cut in variance."},
+  {use:["The bias-variance decomposition of model error","Standardizing features to mean 0, variance 1 before training","Expected loss as the objective you actually minimize","Variance of an estimator — how much it wobbles across samples","Risk and uncertainty quantification"]},
+  {pit:"Mind the difference between population variance (divide by <span class='eq'>n</span>) and sample variance (divide by <span class='eq'>n − 1</span>, “Bessel's correction”) — NumPy defaults to population, so set <code>ddof=1</code> for an unbiased sample estimate. And <span class='eq'>E[XY] = E[X]E[Y]</span> only holds when X and Y are independent; assuming it otherwise is a common slip."},
+  {check:[
+    {q:"What does linearity of expectation let you do that's surprising?",a:"<p>Compute <span class='eq'>E[X + Y] = E[X] + E[Y]</span> even when X and Y are dependent — no independence required. It turns many messy expectation problems into simple sums.</p>"},
+    {q:"Give the shortcut formula for variance.",a:"<p><span class='eq'>Var(X) = E[X²] − (E[X])²</span> — the mean of the squares minus the square of the mean. Faster than averaging squared deviations directly.</p>"},
+    {q:"How does variance relate to overfitting?",a:"<p>A high-variance model is very sensitive to the particular training sample, so it fits noise and generalizes poorly — that's overfitting. Reducing variance (via regularization, more data, or simpler models) trades a little bias for better test performance.</p>"}
+  ]}
+ ]
+},
+{
+ id:"clt", part:"Probability & Statistics", title:"The Central Limit Theorem", sub:"Why averages are always bell-shaped.",
+ body:[
+  {p:"The central limit theorem is the reason the normal distribution is everywhere, and the engine behind nearly all statistical inference. Its claim is almost magical: if you average enough independent samples from <em>any</em> distribution — skewed, lumpy, weird — the distribution of that average is approximately normal. You don't need the data to be normal; the averaging makes it so.", lead:true},
+  {h:"The statement", mk:"§1"},
+  {p:"Take samples of size <span class='eq'>n</span> from a population with mean <span class='eq'>μ</span> and standard deviation <span class='eq'>σ</span>. As <span class='eq'>n</span> grows, the sample mean becomes normally distributed around <span class='eq'>μ</span>, with a spread called the <em>standard error</em>."},
+  {eqb:"x̄ ~ Normal( μ,  σ²/n )        SE = σ / √n"},
+  {p:"That <span class='eq'>√n</span> in the denominator is the headline. The uncertainty in your estimate of the mean shrinks with the <em>square root</em> of the sample size — so to halve your error you need <em>four times</em> the data. This diminishing return governs how big A/B tests must be and how confident you can be in any average."},
+  {h:"Worked example — standard error", mk:"§2"},
+  {ex:{title:"Population σ = 10; how precise is the sample mean?", html:
+    "<div class='trace'>n = 100:   SE = 10 / √100 = 10/10  = <span class='hl'>1.0</span>\nn = 400:   SE = 10 / √400 = 10/20  = <span class='am'>0.5</span>\nn = 10000: SE = 10 / √10000     = <span class='gd'>0.1</span>\n\n4× the data -> half the error.  100× the data -> 1/10 the error.</div>"+
+    "<p>With 100 samples the sample mean typically lands within about 1 unit of the true mean; quadrupling to 400 tightens that to 0.5. This is why “just collect more data” has steeply diminishing returns, and why the CLT lets us attach a margin of error to any average — the foundation of the next two chapters.</p>"
+  }},
+  {code:
+`import numpy as np
+rng = np.random.default_rng(0)
+
+# averages of a SKEWED (exponential) population still go normal:
+pop = rng.exponential(scale=2.0, size=1_000_000)
+means = [rng.choice(pop, 100).mean() for _ in range(5000)]
+
+np.std(means)            # ~ sigma/sqrt(100), and the histogram is a bell`, cap:"clt.py — non-normal data, normal averages"},
+  {key:"Standard error = <span class='eq'>σ/√n</span>. It quantifies how much a sample mean wobbles from sample to sample, and it's the bridge from raw data to confidence intervals and hypothesis tests. The √n law means precision is expensive: each extra digit of accuracy costs 100× the data."},
+  {use:["Confidence intervals and hypothesis tests rest on the CLT","Sizing A/B tests (how many users to detect an effect)","The bootstrap, which simulates sampling distributions","Why minibatch gradients are noisy but unbiased estimates","Justifying normal-based approximations broadly"]},
+  {pit:"The CLT needs independent samples and a finite variance — heavy-tailed distributions (some power laws) can violate it, and correlated samples break it. And don't confuse the standard <em>error</em> (spread of the sample mean, <span class='eq'>σ/√n</span>) with the standard <em>deviation</em> (spread of the raw data, <span class='eq'>σ</span>); the error shrinks with n, the deviation does not."},
+  {check:[
+    {q:"What does the central limit theorem actually say?",a:"<p>The mean of many independent samples is approximately normally distributed, centered at the population mean with standard deviation <span class='eq'>σ/√n</span> — regardless of the shape of the original distribution, given enough samples and finite variance.</p>"},
+    {q:"If you want to halve the standard error, how much more data do you need?",a:"<p>Four times as much. Because <span class='eq'>SE = σ/√n</span>, error falls with the square root of n, so cutting it in half requires multiplying the sample size by four — the diminishing-returns law of data collection.</p>"},
+    {q:"What's the difference between standard error and standard deviation?",a:"<p>Standard deviation measures the spread of the raw data and doesn't change with sample size. Standard error measures the spread of the <em>sample mean</em> and shrinks as <span class='eq'>σ/√n</span>. SE is about the precision of an estimate; SD is about the variability of individuals.</p>"}
+  ]}
+ ]
+},
+{
+ id:"hypothesis", part:"Probability & Statistics", title:"Hypothesis Testing & A/B Tests", sub:"Telling a real effect from noise.",
+ body:[
+  {p:"You ship a new model and conversions tick up 2%. Real improvement, or random luck? Hypothesis testing is the disciplined way to answer. It's the statistical core of A/B testing — the most common quantitative task a data scientist actually does on the job — so interviewers probe it hard, especially the meaning of the p-value, which almost everyone gets slightly wrong.", lead:true},
+  {h:"The logic of a test", mk:"§1"},
+  {p:"You start with a <em>null hypothesis</em>: “there's no real effect; any difference is chance.” You then ask how surprising your observed data would be <em>if the null were true</em>. That surprise is the <em>p-value</em>: the probability of seeing a result at least this extreme under the null. If the p-value is below a threshold <span class='eq'>α</span> (often 0.05), you reject the null and call the effect statistically significant."},
+  {key:"The p-value is <span class='eq'>P(data this extreme | null is true)</span> — it is <em>not</em> the probability that the null is true, and not the probability your result is a fluke. This reversal is the most tested misconception in the subject. Memorize the correct direction."},
+  {h:"Worked example — an A/B test", mk:"§2"},
+  {ex:{title:"Control 10% (n=1000) vs. variant 12% (n=1000)", html:
+    "<div class='trace'>observed lift: 12% − 10% = 2 percentage points\npooled rate p = (100 + 120)/2000 = 0.11\nSE = √[ p(1−p)(1/n₁ + 1/n₂) ]\n   = √[ 0.11·0.89·(1/1000 + 1/1000) ]\n   = √0.0001958 ≈ <span class='am'>0.0140</span>\n\nz = 0.02 / 0.0140 ≈ 1.43\ntwo-sided p-value ≈ <span class='gd'>0.15</span>   ( > 0.05 )</div>"+
+    "<p>The variant <em>looks</em> better, but with this much data a 2-point gap could easily be noise — p ≈ 0.15 means we can't rule out chance, so we don't ship on this evidence. The honest move is to run longer for a larger sample. This is the exact calculation behind every experimentation dashboard.</p>"
+  }},
+  {code:
+`import numpy as np
+from scipy import stats
+
+def ab_test(c_conv, c_n, v_conv, v_n):
+    p = (c_conv + v_conv) / (c_n + v_n)            # pooled rate
+    se = np.sqrt(p*(1-p)*(1/c_n + 1/v_n))
+    z = (v_conv/v_n - c_conv/c_n) / se
+    p_value = 2 * (1 - stats.norm.cdf(abs(z)))     # two-sided
+    return z, p_value
+
+ab_test(100, 1000, 120, 1000)     # z ~1.43, p ~0.15  -> not significant`, cap:"hypothesis.py — a two-proportion z-test"},
+  {use:["A/B testing features, models, UI changes, pricing","Deciding whether a metric improvement is real","Comparing two models' accuracy beyond chance","t-tests, chi-square, and ANOVA for various data shapes","Power analysis: how large a sample is needed to detect an effect"]},
+  {pit:"Three classic traps. <b>Multiple comparisons / p-hacking</b>: test 20 things and one will look significant by luck (correct with Bonferroni or FDR). <b>Peeking</b>: checking the test repeatedly and stopping when it's significant inflates false positives. <b>Significance ≠ importance</b>: with huge n, a trivially small effect becomes “significant” — always report the effect size, not just the p-value."},
+  {check:[
+    {q:"What does a p-value actually measure?",a:"<p>The probability of observing data at least as extreme as yours <em>if the null hypothesis were true</em>. It is not the probability the null is true, nor the probability your finding is a fluke — that reversal is the canonical mistake.</p>"},
+    {q:"Why is statistical significance not the same as practical significance?",a:"<p>With a large enough sample, even a microscopic, meaningless effect crosses the significance threshold. Significance says the effect is probably real; effect size says whether it's big enough to matter. You need both.</p>"},
+    {q:"What is p-hacking and how do you guard against it?",a:"<p>Running many tests (or peeking repeatedly) until something hits p &lt; 0.05 by chance. Guard against it by fixing hypotheses and sample size in advance, and correcting for multiple comparisons (Bonferroni, false-discovery-rate control).</p>"}
+  ]}
+ ]
+},
+{
+ id:"estimation", part:"Probability & Statistics", title:"Estimation: MLE & Confidence Intervals", sub:"Inferring parameters, and how sure you are.",
+ body:[
+  {p:"Estimation closes the loop between statistics and machine learning. <em>Maximum likelihood estimation</em> is the principle that chooses model parameters, and it turns out that the loss functions you already use — mean squared error, cross-entropy — are maximum likelihood in disguise. <em>Confidence intervals</em> then express how much to trust an estimate. Together they're the formal backbone of model fitting.", lead:true},
+  {h:"Maximum likelihood", mk:"§1"},
+  {p:"MLE asks: which parameter value makes the observed data most probable? You write the likelihood — the probability of the data as a function of the parameter — and find the parameter that maximizes it (usually by maximizing the log-likelihood, which turns products into sums). For a coin flipped <span class='eq'>n</span> times, the MLE of the heads probability is simply the observed proportion of heads."},
+  {key:"Training a model by minimizing cross-entropy is exactly maximum likelihood estimation for a Bernoulli/Categorical model; minimizing MSE is MLE under Gaussian noise. So “fit the model” and “maximize the likelihood of the data” are the same act — this connection is a favorite interview reveal."},
+  {h:"Confidence intervals", mk:"§2"},
+  {p:"A point estimate alone is incomplete; you also want a range. A confidence interval is <span class='eq'>estimate ± z · SE</span>, where for 95% confidence <span class='eq'>z ≈ 1.96</span>. It uses the standard error from the central limit theorem to put a margin around the estimate."},
+  {eqb:"95% CI = θ̂ ± 1.96 · SE"},
+  {ex:{title:"Flip a coin 100 times, see 60 heads", html:
+    "<div class='trace'>MLE:  p̂ = 60/100 = <span class='hl'>0.60</span>\nSE  = √[ p̂(1−p̂)/n ] = √[ 0.6·0.4/100 ] = √0.0024 ≈ 0.049\n\n95% CI = 0.60 ± 1.96 · 0.049\n       = 0.60 ± 0.096\n       = <span class='gd'>[0.504, 0.696]</span></div>"+
+    "<p>Our best single guess for the coin's bias is 0.60, but the data is also consistent with anything from about 0.50 to 0.70. The interval excludes 0.50 (just barely), so we have mild evidence the coin is biased — but a wider, more cautious read is warranted. More flips would shrink the interval (again by <span class='eq'>√n</span>).</p>"
+  }},
+  {code:
+`import numpy as np
+
+def estimate_proportion(successes, n, z=1.96):
+    p_hat = successes / n                     # MLE = sample proportion
+    se = np.sqrt(p_hat * (1 - p_hat) / n)
+    return p_hat, (p_hat - z*se, p_hat + z*se)
+
+estimate_proportion(60, 100)    # (0.60, (0.504, 0.696))
+
+# MAP estimation = MLE + a prior; in ML that prior IS regularization
+# (L2 penalty <-> Gaussian prior on the weights)`, cap:"estimation.py — MLE and a 95% confidence interval"},
+  {use:["Fitting logistic regression by maximizing likelihood","Recognizing cross-entropy and MSE as negative log-likelihoods","Reporting confidence intervals on accuracy and business metrics","MAP estimation, where a prior becomes regularization (L2 ↔ Gaussian prior)","Quantifying uncertainty around any learned parameter"]},
+  {pit:"Interpret a 95% confidence interval carefully: in the frequentist sense it means “95% of intervals built this way contain the true value,” not “95% probability the parameter is in <em>this</em> interval.” Also, MLE can overfit badly with little data — which is exactly why we add priors (regularization). And every CI assumes the model is correct; a wrong model gives a confidently wrong interval."},
+  {check:[
+    {q:"What does maximum likelihood estimation choose?",a:"<p>The parameter values that make the observed data most probable — found by maximizing the (log-)likelihood. For a coin, that's just the sample proportion of heads.</p>"},
+    {q:"How are cross-entropy and MSE related to MLE?",a:"<p>They are negative log-likelihoods. Minimizing cross-entropy is MLE for a Bernoulli/Categorical model; minimizing MSE is MLE assuming Gaussian noise. Training a model and maximizing the data's likelihood are the same thing.</p>"},
+    {q:"What does a 95% confidence interval really mean?",a:"<p>That the procedure producing it captures the true parameter 95% of the time across repeated samples — not that this particular interval has a 95% chance of containing the parameter. The randomness is in the interval, not the fixed true value.</p>"}
+  ]}
+ ]
+},
+// __INSERT__
+];
+/* ============================ ENGINE ============================ */
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function highlight(code){
+  const KW=new Set(["def","return","if","elif","else","for","while","in","not","and","or","None","True","False","class","import","from","lambda","is","break","continue","as"]);
+  const BI=new Set(["range","len","max","min","sum","sorted","enumerate","print","abs","np","array","mean","std","sqrt","exp","log","dot","linalg","norm","eig","svd","lstsq","det","eye","zeros","ones","random","randn","normal","matrix_rank","sklearn","ppf","cdf","arange"]);
+  return esc(code).split("\n").map(line=>{
+    let hi=line.indexOf("#");
+    let body=hi>=0?line.slice(0,hi):line;
+    let cm=hi>=0?line.slice(hi):"";
+    body=body.replace(/('[^']*?'|"[^"]*?")/g,m=>`<span class="st">${m}</span>`);
+    body=body.replace(/\b([A-Za-z_][A-Za-z0-9_]*)\b/g,m=>KW.has(m)?`<span class="kw">${m}</span>`:(BI.has(m)?`<span class="bi">${m}</span>`:m));
+    if(cm)cm=`<span class="cm">${cm}</span>`;
+    return body+cm;
+  }).join("\n");
+}
+
+let solved={}, memFallback={};
+const keyFor=(cid,i)=>cid+":"+i;
+const TOTAL=CHAPTERS.reduce((s,c)=>s+(c.body.find(b=>b.check)?.check.length||0),0);
+async function loadState(){try{const r=await window.storage.get("math:mastered",false);solved=r&&r.value?JSON.parse(r.value):{};}catch(e){solved=memFallback||{};}}
+async function saveState(){memFallback=solved;try{await window.storage.set("math:mastered",JSON.stringify(solved),false);}catch(e){}}
+
+function renderBlock(b,cid){
+  if(b.p)return `<p class="${b.lead?'lead':''}">${b.p}</p>`;
+  if(b.h)return `<h3>${b.mk?`<span class="mk">${b.mk}</span>`:''}${b.h}</h3>`;
+  if(b.eqb)return `<div class="eqb">${b.eqb}</div>`;
+  if(b.key)return `<div class="callout c-key"><span class="ctag">Key idea</span><p>${b.key}</p></div>`;
+  if(b.pit)return `<div class="callout c-pit"><span class="ctag">Pitfall</span><p>${b.pit}</p></div>`;
+  if(b.use)return `<div class="callout c-use"><span class="ctag">Where it shows up</span><ul>${b.use.map(u=>`<li>${u}</li>`).join("")}</ul></div>`;
+  if(b.code)return `<figure class="code">${b.cap?`<figcaption>${b.cap}</figcaption>`:''}<pre class="code"><code>${highlight(b.code)}</code></pre></figure>`;
+  if(b.ex)return `<div class="example"><div class="ex-head">${b.ex.title}</div><div class="ex-body">${b.ex.html}</div></div>`;
+  if(b.cx)return `<table class="cx"><thead><tr>${b.cx.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${b.cx.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0?'m':''}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  if(b.check)return renderCheck(b.check,cid);
+  return "";
+}
+function renderCheck(items,cid){
+  return `<div class="checkset"><div class="pcap">Interview self-check · tap ✓ when you can answer it out loud</div>`+
+    items.map((it,i)=>{
+      const k=keyFor(cid,i), done=!!solved[k];
+      return `<div class="qa ${done?'done':''}" data-key="${k}">
+        <button class="cbx" aria-label="mark mastered" aria-pressed="${done}">✓</button>
+        <div class="qabody">
+          <p class="q">${it.q}</p>
+          <button class="reveal">Show answer</button>
+          <div class="ans">${it.a}</div>
+        </div>
+      </div>`;
+    }).join("")+`</div>`;
+}
+
+function build(){
+  const toc=document.getElementById("toc");
+  let lastPart="", tocHtml="";
+  CHAPTERS.forEach((c,i)=>{
+    if(c.part!==lastPart){tocHtml+=`<li class="part">${c.part}</li>`;lastPart=c.part;}
+    tocHtml+=`<li><a href="#${c.id}" data-id="${c.id}"><span class="n">${String(i).padStart(2,'0')}</span><span>${c.title}</span></a></li>`;
+  });
+  toc.innerHTML=tocHtml;
+
+  const host=document.getElementById("chapters");
+  host.innerHTML=CHAPTERS.map((c,i)=>{
+    const prev=CHAPTERS[i-1], next=CHAPTERS[i+1];
+    const nav=`<div class="chapnav">
+      ${prev?`<a href="#${prev.id}"><small>Previous</small>${prev.title}</a>`:`<span></span>`}
+      ${next?`<a class="next" href="#${next.id}"><small>Next</small>${next.title}</a>`:``}
+    </div>`;
+    return `<section class="chapter" id="${c.id}">
+      <div class="ch-eyebrow"><span class="line"></span>Chapter ${i} · ${c.part}</div>
+      <h2>${c.title}</h2>
+      <p class="ch-sub">${c.sub}</p>
+      ${c.body.map(b=>renderBlock(b,c.id)).join("")}
+      ${nav}
+    </section>`;
+  }).join("");
+
+  host.querySelectorAll(".qa .cbx").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const row=btn.closest(".qa"), k=row.dataset.key;
+      solved[k]=!solved[k];
+      row.classList.toggle("done",solved[k]);
+      btn.setAttribute("aria-pressed",!!solved[k]);
+      updateMeter(); saveState();
+    });
+  });
+  host.querySelectorAll(".qa .reveal").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const ans=btn.nextElementSibling;
+      const open=ans.classList.toggle("show");
+      btn.textContent=open?"Hide answer":"Show answer";
+    });
+  });
+
+  document.getElementById("totalN").textContent=TOTAL;
+  updateMeter();
+  setupScrollspy();
+}
+function updateMeter(){
+  let done=0; Object.values(solved).forEach(v=>{if(v)done++;});
+  document.getElementById("solvedN").textContent=done;
+  const pct=TOTAL?Math.round(done/TOTAL*100):0;
+  document.getElementById("meterFill").style.width=pct+"%";
+}
+function setupScrollspy(){
+  const links=new Map();
+  document.querySelectorAll("#toc a").forEach(a=>links.set(a.dataset.id,a));
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(a=>a.classList.remove("active"));
+        const a=links.get(e.target.id); if(a){a.classList.add("active"); a.scrollIntoView({block:"nearest"});}
+      }
+    });
+  },{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll(".chapter").forEach(s=>obs.observe(s));
+}
+function onScroll(){
+  const h=document.documentElement;
+  const max=h.scrollHeight-h.clientHeight;
+  document.getElementById("progressbar").style.width=(max>0?h.scrollTop/max*100:0)+"%";
+}
+function setupMobile(){
+  const sb=document.getElementById("sidebar"), scrim=document.getElementById("scrim"), btn=document.getElementById("menubtn");
+  const open=()=>{sb.classList.add("open");scrim.classList.add("show");};
+  const close=()=>{sb.classList.remove("open");scrim.classList.remove("show");};
+  btn.addEventListener("click",open); scrim.addEventListener("click",close);
+  sb.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));
+}
+(async function(){
+  await loadState();
+  build();
+  setupMobile();
+  document.getElementById("resetBtn").addEventListener("click",()=>{
+    if(!confirm("Clear all mastered concepts?"))return;
+    solved={};
+    document.querySelectorAll(".qa.done").forEach(r=>{r.classList.remove("done");r.querySelector(".cbx").setAttribute("aria-pressed","false");});
+    updateMeter(); saveState();
+  });
+  window.addEventListener("scroll",onScroll,{passive:true});
+  onScroll();
+})();
+</script>
